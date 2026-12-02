@@ -6,6 +6,8 @@ using System.Collections.Generic;
 
 using Spooky.Core;
 using Spooky.Content.Dusts;
+using Spooky.Content.Tiles.Catacomb;
+using Spooky.Content.Tiles.Cemetery;
 using Spooky.Content.Tiles.Shipyard.Ambient;
 using Spooky.Content.Tiles.Shipyard.Furniture;
 
@@ -15,47 +17,20 @@ namespace Spooky.Content.Tiles.Shipyard
 	{
 		public override void SetStaticDefaults()
 		{
-			TileID.Sets.Grass[Type] = true;
-			TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
-            TileID.Sets.GeneralPlacementTiles[Type] = false;
 			Main.tileMergeDirt[Type] = true;
             Main.tileBlendAll[Type] = true;
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
-			Main.tileLighted[Type] = true;
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
+            TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false;
+			TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
+			TileID.Sets.ChecksForMerge[Type] = true;
+			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<BlackSand>();
             AddMapEntry(new Color(52, 102, 46));
             DustType = ModContent.DustType<CemeteryGrassDust>();
 			HitSound = SoundID.Dig;
-		}
-
-		public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
-		{
-			float divide = 2000f;
-
-			r = 63f / divide;
-			g = 102f / divide;
-			b = 50f / divide;
-        }
-
-		public override bool CanExplode(int i, int j)
-		{
-			WorldGen.KillTile(i, j, false, false, true); //Makes the tile completely go away instead of reverting to dirt
-			return true;
-		}
-
-        public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-		{
-			if (!fail && !WorldGen.gen)
-			{
-				fail = true;
-				Framing.GetTileSafely(i, j).TileType = (ushort)ModContent.TileType<BlackSand>();
-			}
-		}
-
-        public override bool CanReplace(int i, int j, int tileTypeBeingPlaced)
-		{
-			return tileTypeBeingPlaced != ModContent.TileType<BlackSand>();
 		}
 
 		public override void RandomUpdate(int i, int j)

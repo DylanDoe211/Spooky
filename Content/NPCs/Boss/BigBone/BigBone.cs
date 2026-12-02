@@ -1833,17 +1833,6 @@ namespace Spooky.Content.NPCs.Boss.BigBone
 
             if (!Flags.downedBigBone)
             {
-                string text = Language.GetTextValue("Mods.Spooky.EventsAndBosses.BigBoneDefeat");
-
-                if (Main.netMode != NetmodeID.Server)
-                {
-                    Main.NewText(text, 171, 64, 255);
-                }
-                else
-                {
-                    ChatHelper.BroadcastChatMessage(NetworkText.FromKey(text), new Color(171, 64, 255));
-                }
-
                 Flags.GuaranteedRaveyard = true;
 
                 if (Main.netMode == NetmodeID.Server)

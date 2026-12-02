@@ -23,6 +23,8 @@ using Spooky.Content.NPCs.Friendly;
 using Spooky.Content.NPCs.Tameable;
 using Spooky.Content.Projectiles.Shipyard;
 using Spooky.Content.Tiles.Catacomb.Furniture;
+using Spooky.Content.Tiles.Catacomb.Furniture2;
+using Spooky.Content.Tiles.Catacomb.Furniture3;
 using Spooky.Content.Tiles.Cemetery;
 using Spooky.Content.Tiles.Minibiomes.Christmas.Furniture;
 using Spooky.Content.Tiles.Minibiomes.Desert.Furniture;

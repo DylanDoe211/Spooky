@@ -98,12 +98,12 @@ SpiderWarBiome: {
 	TownNPCDialogueName: Паучье побоище
 }
 
-RaveyardVisualBiome: {
-	// TownNPCDialogueName: Raveyard Visual Biome
-	// DisplayName: Raveyard Visual Biome
-}
-
 ShipyardBiome: {
 	// DisplayName: Boggy Shipyard
 	// TownNPCDialogueName: Boggy Shipyard
+}
+
+CatacombBiome3: {
+	// DisplayName: Mausoleum
+	// TownNPCDialogueName: Mausoleum
 }

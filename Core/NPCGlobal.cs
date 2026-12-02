@@ -43,6 +43,7 @@ namespace Spooky.Core
 		public override bool InstancePerEntity => true;
 
 		public int KeybrandDefenseStacks = 0;
+		public float EvilBranchStatMult = 1f;
 		public bool InitializedKeybrandDefense = false;
 
         public bool HasVeinChainAttached = false;

@@ -68,7 +68,9 @@ namespace Spooky.Core
 				spawnRate /= 3;
 			}
 			//increase the spawn rate massively if you are in the catacombs before unlocking them, so that a catacomb guardian spawns quickly
-			else if ((player.InModBiome(ModContent.GetInstance<CatacombBiome>()) && !Flags.CatacombKey1) || (player.InModBiome(ModContent.GetInstance<CatacombBiome2>()) && !Flags.CatacombKey2))
+			else if ((player.InModBiome(ModContent.GetInstance<CatacombBiome>()) && !Flags.CatacombKey1) || 
+			(player.InModBiome(ModContent.GetInstance<CatacombBiome2>()) && !Flags.CatacombKey2) ||
+			(player.InModBiome(ModContent.GetInstance<CatacombBiome3>()) && !Flags.CatacombKey3))
 			{
 				spawnRate /= 5;
 			}

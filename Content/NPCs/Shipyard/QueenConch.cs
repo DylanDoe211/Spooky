@@ -143,7 +143,7 @@ namespace Spooky.Content.NPCs.Shipyard
 					FrameHandler(6, 12, 12);
 					break;
 				case AnimationState.Spin:
-					FrameHandler(SpinFramerate + 1, 6);					
+					FrameHandler(SpinFramerate + 1, 6);
 					break;
 			}
 			void FrameHandler(int framerate, int cap, int setFrame = 0, int min = 0)

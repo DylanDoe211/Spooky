@@ -11,43 +11,15 @@ namespace Spooky.Content.Tiles.SpiderCave
         public override void SetStaticDefaults()
 		{
 			Item.ResearchUnlockCount = 25;
+			ItemID.Sets.GrassSeeds[Type] = true;
+			ItemID.Sets.GrassSeedDirtTiles[Type] = [ModContent.TileType<DampSoil>()];
+			ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true; // Seeds are not recovered when grass tiles are destroyed
 		}
 
 		public override void SetDefaults()
 		{
-			Item.useTurn = true;
-			Item.autoReuse = true;
-			Item.consumable = true;
-            Item.width = 16;
-			Item.height = 16;
-			Item.useTime = 15;
-			Item.useAnimation = 15;
-			Item.useStyle = ItemUseStyleID.Swing;
-			Item.maxStack = 9999;
-		}
-
-        public override void UseAnimation(Player player)
-		{
-			if (Main.myPlayer != player.whoAmI)
-			{
-				return;
-			}
-
-			Tile tile = Framing.GetTileSafely(Player.tileTargetX, Player.tileTargetY);
-
-			if (tile.HasTile && tile.TileType == ModContent.TileType<DampSoil>() && player.IsInTileInteractionRange(Player.tileTargetX, Player.tileTargetY, TileReachCheckSettings.Simple))
-			{
-				WorldGen.PlaceTile(Player.tileTargetX, Player.tileTargetY, ModContent.TileType<DampGrass>(), forced: true);
-				
-				SoundEngine.PlaySound(SoundID.Dig, player.Center);
-
-				player.inventory[player.selectedItem].stack--;
-
-				if (Main.netMode != NetmodeID.SinglePlayer)
-				{
-					NetMessage.SendTileSquare(player.whoAmI, Player.tileTargetX, Player.tileTargetY);
-				}
-			}
+			Item.DefaultToPlaceableTile(ModContent.TileType<DampGrass>());
+			Item.value = Item.buyPrice(copper: 20);
 		}
     }
 }

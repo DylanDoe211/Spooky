@@ -799,3 +799,8 @@ TinyPumpPuttyBuff: {
 	DisplayName: Tiny Pumpkin Putty
 	Description: The pumpkin putties will smush your enemies!
 }
+
+EvilBranchDebuff: {
+	DisplayName: Evil Branch Debuff
+	Description: ""
+}

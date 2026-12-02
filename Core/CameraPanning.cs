@@ -4,9 +4,6 @@ using Microsoft.Xna.Framework;
 
 namespace Spooky.Core
 {
-	// This example shows a Camera Modifier that pans the camera to a chosen point.
-	// CameraModifierShowcase.cs shows how this can be used
-	// Also see how MinionBossBody uses an existing ICameraModifier implementation (PunchCameraModifier) to do a simple screenshake
 	public class CameraPanning : ICameraModifier
 	{
 		private int framesToLast;
@@ -27,7 +24,6 @@ namespace Spooky.Core
 		public void Update(ref CameraInfo cameraInfo)
         {
 			// Smoothly pans the camera from the start position to the desired position and then back:
-
 			// We will use progress to determine where the camera should be with respect to how much time has passed.
 			float progress = Utils.GetLerpValue(0, framesToLast, framesElapsed); // Equivalent to "(float)framesElapsed / framesToLast"
 

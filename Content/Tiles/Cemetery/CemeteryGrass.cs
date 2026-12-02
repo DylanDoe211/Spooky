@@ -6,8 +6,10 @@ using System.Collections.Generic;
 
 using Spooky.Core;
 using Spooky.Content.Dusts;
+using Spooky.Content.Tiles.Catacomb;
 using Spooky.Content.Tiles.Cemetery.Ambient;
 using Spooky.Content.Tiles.Cemetery.Furniture;
+using Spooky.Content.Tiles.Shipyard;
 
 namespace Spooky.Content.Tiles.Cemetery
 {
@@ -17,39 +19,48 @@ namespace Spooky.Content.Tiles.Cemetery
 	{
 		public override void SetStaticDefaults()
 		{
-            TileID.Sets.Grass[Type] = true;
-            TileID.Sets.CanBeDugByShovel[Type] = true;
-			TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
-			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<CemeteryDirt>();
-			Main.tileMergeDirt[Type] = true;
+            Main.tileMergeDirt[Type] = true;
             Main.tileBlendAll[Type] = true;
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
+            TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false;
+			TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
+			TileID.Sets.ChecksForMerge[Type] = true;
+			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<CemeteryDirt>();
             AddMapEntry(new Color(52, 102, 46));
-			RegisterItemDrop(ModContent.ItemType<CemeteryDirtItem>());
             DustType = ModContent.DustType<CemeteryGrassDust>();
             MineResist = 0.1f;
 		}
 
-        public override bool CanExplode(int i, int j)
-		{
-			WorldGen.KillTile(i, j, false, false, true); //Makes the tile completely go away instead of reverting to dirt
-			return true;
-		}
-
-        public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-		{
-			if (!fail && !WorldGen.gen)
-			{
-				fail = true;
-				Framing.GetTileSafely(i, j).TileType = (ushort)ModContent.TileType<CemeteryDirt>();
+        public override void OverridePlacementTile(int i, int j, Item item, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace) 
+        {
+			// When this tile is about to be placed, this method allows us to change which tile is actually placed depending on the existing "dirt" tile at the target location. 
+            // This is how grass tiles can support multiple "dirt" tiles. This method can be removed for grass tiles that do not have alternate "dirt" tiles.
+			Tile tile = Main.tile[i, j];
+			if (tile.HasTile)
+            {
+				if (tile.TileType == ModContent.TileType<CatacombBrick1Safe>()) 
+                {
+					tileToCreate = ModContent.TileType<CatacombBrick1GrassSafe>();
+				}
+				if (tile.TileType == ModContent.TileType<CatacombBrick2Safe>()) 
+                {
+					tileToCreate = ModContent.TileType<CatacombBrick2GrassSafe>();
+				}
+                if (tile.TileType == ModContent.TileType<BlackSand>()) 
+                {
+					tileToCreate = ModContent.TileType<BlackSandGrass>();
+				}
+                if (tile.TileType == ModContent.TileType<BlackSandstone>()) 
+                {
+					tileToCreate = ModContent.TileType<BlackSandstoneMoss>();
+				}
 			}
-		}
 
-        public override bool CanReplace(int i, int j, int tileTypeBeingPlaced)
-		{
-			return tileTypeBeingPlaced != ModContent.TileType<CemeteryDirt>();
+			return;
 		}
 
         public override void RandomUpdate(int i, int j)

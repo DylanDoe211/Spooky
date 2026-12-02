@@ -1,11 +1,27 @@
-Tar Pits Changes:
+New Catacomb Layer:
+-Hidden beneath big bones arena, defeating him will reward you with more exploration
+-This new catacomb layer is a lot different (and more difficult) than the other two
+-The enemies are strong and obnoxious
+-Theres not nearly as much light
+-Something evil happened down there
+-Theres something cool at the end
+
+
+Tar Pits Rework:
+
 
 Other New Stuff:
-
+-Added signs in both catacomb boss arena to hint at how to get the summon items to make it more intuitive and not require boss checklist to find out how to make them
 
 
 General Changes:
 -Firefly light pet now produces light closer to the player instead of at the pet itself
+-Moved orange catacombs barrier to be below big bones arena instead of above it
+-Orange barrier key no longer drops from golem, it now drops from big bone
+-Big bone no longer lifts the curse of the catacombs when defeated, there is now another way to do this
+-Freaky fertilizer now only needs one beetle husk to craft
+-Made the cross accessory sound blast projectile less bright
+-Improved outline visuals for grug the gargoyle when it is attacking
 
 
 Sprite Updates:
@@ -18,3 +34,6 @@ Localization Changes:
 Fixes:
 -Rotted wood platform requiring a workbench to craft back into blocks
 -Giant anglerfish inflicting poisoned instead of bleeding
+-Yuletide heavy workbench being placeable even if there weren't tiles below all of it
+-Fixed mangrove trees leaf spawn chance not working correctly with wind speed
+-Fixed mangrove trees crashing the game

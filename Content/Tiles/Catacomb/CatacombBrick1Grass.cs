@@ -13,36 +13,20 @@ namespace Spooky.Content.Tiles.Catacomb
 	{
 		public override void SetStaticDefaults()
 		{
-            TileID.Sets.Grass[Type] = true;
-			TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
-			Main.tileMergeDirt[Type] = true;
+            Main.tileMergeDirt[Type] = true;
             Main.tileBlendAll[Type] = true;
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
+            TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false;
+			TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
+			TileID.Sets.ChecksForMerge[Type] = true;
+			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<CatacombBrick1>();
             AddMapEntry(new Color(52, 102, 46));
-			RegisterItemDrop(ModContent.ItemType<CatacombBrick1Item>());
 			DustType = ModContent.DustType<CemeteryGrassDust>();
 			MineResist = 0.1f;
-		}
-
-        public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-		{
-			if (!fail && !WorldGen.gen)
-			{
-				fail = true;
-				Framing.GetTileSafely(i, j).TileType = (ushort)ModContent.TileType<CatacombBrick1>();
-			}
-		}
-
-		public override bool CanReplace(int i, int j, int tileTypeBeingPlaced)
-		{
-			return Flags.downedDaffodil && tileTypeBeingPlaced != ModContent.TileType<CatacombBrick1Safe>();
-		}
-
-		public override bool CanKillTile(int i, int j, ref bool blockDamaged)
-		{
-			return true;
 		}
 
 		public override void NearbyEffects(int i, int j, bool closer)
@@ -94,14 +78,17 @@ namespace Spooky.Content.Tiles.Catacomb
 
 		public override void SetStaticDefaults()
 		{
-			TileID.Sets.Grass[Type] = true;
-			TileID.Sets.NeedsGrassFraming[Type] = true;
-			TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
-			Main.tileBrick[Type] = true;
 			Main.tileMergeDirt[Type] = true;
-			Main.tileBlendAll[Type] = true;
+            Main.tileBlendAll[Type] = true;
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
+            TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false;
+			TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
+			TileID.Sets.ChecksForMerge[Type] = true;
+			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<CatacombBrick1Arena>();
 			AddMapEntry(new Color(52, 102, 46));
 			DustType = ModContent.DustType<CemeteryGrassDust>();
 		}
@@ -160,16 +147,18 @@ namespace Spooky.Content.Tiles.Catacomb
 
         public override void SetStaticDefaults()
 		{
-            TileID.Sets.Grass[Type] = true;
-			TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
-            Main.tileBrick[Type] = true;
-			Main.tileMergeDirt[Type] = true;
+            Main.tileMergeDirt[Type] = true;
             Main.tileBlendAll[Type] = true;
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
+            TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false;
+			TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
+			TileID.Sets.ChecksForMerge[Type] = true;
+			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<CatacombBrick1Safe>();
             AddMapEntry(new Color(52, 102, 46));
-            RegisterItemDrop(ModContent.ItemType<CatacombBrick1Item>());
             DustType = ModContent.DustType<CemeteryGrassDust>();
 			MineResist = 0.1f;
 		}

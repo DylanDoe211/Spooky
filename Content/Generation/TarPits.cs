@@ -86,16 +86,18 @@ namespace Spooky.Content.Generation
 						//takes the noise and creates a value between 0.9 - 1.4 to multiply the cave size by
 						float noiseSizeMult = noiseVal + 0.9f;
 
-						float CaveSizeX = WorldGen.genRand.Next(22, 57) * noiseSizeMult;
-						float CaveSizeY = WorldGen.genRand.Next(15, 31) * noiseSizeMult;
+						float CaveSizeX = WorldGen.genRand.Next(32, 51) * noiseSizeMult;
+						float CaveSizeY = WorldGen.genRand.Next(20, 31) * noiseSizeMult;
+						CaveSizeX = Math.Max(22, CaveSizeX);
+						CaveSizeY = Math.Max(16, CaveSizeY);
 
-						float RandomOffsetY = WorldGen.genRand.Next(0, 20) * noiseSizeMult;
+						float offsetY = (CaveSizeY / 2) + WorldGen.genRand.NextFloat(-(CaveSizeY / 3), (CaveSizeY / 3));
 
-						SpookyWorldMethods.PlaceMound(i, j + (int)RandomOffsetY, ModContent.TileType<DesertSand>(),
+						SpookyWorldMethods.PlaceMound(i, j + (int)offsetY, ModContent.TileType<DesertSand>(),
 						ModContent.WallType<DesertSandWall>(), ((int)CaveSizeX / 2) + 15, (int)CaveSizeY + 6, false);
 
 						BiomePoints.Add(new Point(i, j));
-						BiomePointsReal.Add(new Point(i, j + (int)RandomOffsetY));
+						BiomePointsReal.Add(new Point(i, j + (int)offsetY));
 						BiomeSizes.Add(new Point((int)CaveSizeX, (int)CaveSizeY));
 					}
 				}
@@ -112,7 +114,7 @@ namespace Spooky.Content.Generation
 			{
 				for (int j = BiomeY - 50; j < BiomeY + (30 * NumRows) + 50; j++)
 				{
-					if (WorldGen.genRand.NextBool(3) && CanPlaceTarLake(i, j) && Main.tile[i, j].TileType == ModContent.TileType<DesertSand>() && 
+					if (WorldGen.genRand.NextBool(5) && CanPlaceTarLake(i, j) && Main.tile[i, j].TileType == ModContent.TileType<DesertSand>() && 
 					Main.tile[i, j - 3].WallType == ModContent.WallType<DesertSandWall>() && WorldGen.SolidTile(i, j) && !WorldGen.SolidTile(i, j - 1))
 					{
 						PlaceTarLake(i, j, 13, 15, 0.5f);
@@ -124,9 +126,10 @@ namespace Spooky.Content.Generation
 			foreach (Point pos in BiomePoints)
 			{
 				int NextCaveIndex = BiomePoints.IndexOf(pos) + 1;
-				if (NextCaveIndex < BiomePoints.Count - 1 && NextCaveIndex % 2 == 0)
+				int randomCaveFrequency = WorldGen.genRand.Next(1, 4);
+				if (NextCaveIndex < BiomePoints.Count - 1 && NextCaveIndex % randomCaveFrequency == 0)
 				{
-					PlaceMineshaftTunnel(pos - new Point(0, 8), BiomePoints[NextCaveIndex] - new Point(0, 8));
+					PlaceMineshaftTunnel(pos + new Point(0, 3), BiomePoints[NextCaveIndex] + new Point(0, 3));
 				}
 			}
 
@@ -232,30 +235,6 @@ namespace Spooky.Content.Generation
 				}
 			}
 
-			for (int i = BiomeX - SizeX - 50; i < BiomeX + SizeX + 50; i++)
-			{
-				for (int j = BiomeY - 50; j < BiomeY + (30 * NumRows) + 50; j++)
-				{
-					if (WorldGen.genRand.NextBool(3) && WorldGen.SolidTile(i, j) && Main.tile[i, j].TileType == ModContent.TileType<DesertSand>() && !WorldGen.SolidTile(i + 1, j))
-					{
-						bool CanPlace = true;
-						for (int CheckY = j; CheckY <= j + 6; CheckY++)
-						{
-							if (WorldGen.SolidTile(i + 1, CheckY) || Main.tile[i + 1, CheckY].LiquidAmount > 0)
-							{
-								CanPlace = false;
-								break;
-							}
-						}
-
-						if (CanPlace)
-						{
-							PlaceBridgeAcross(new Point(i + 1, j), WorldGen.genRand.NextBool(3));
-						}
-					}
-				}
-			}
-
 			BiomeAmbience(BiomeX, BiomeY, SizeX, NumRows);
 		}
 
@@ -270,7 +249,39 @@ namespace Spooky.Content.Generation
 						//cactuses
 						if (WorldGen.genRand.NextBool(4) && CanPlaceCactus(i, j) && !Main.tile[i, j].LeftSlope && !Main.tile[i, j].RightSlope && !Main.tile[i, j].IsHalfBlock)
 						{
-							TarPitCactus.Grow(i, j - 1, 5, 9);
+							bool SuccessfulCactus = TarPitCactus.Grow(i, j - 1, 5, 9);
+							if (SuccessfulCactus)
+							{
+								ushort[] Cactuses = new ushort[] { (ushort)ModContent.TileType<TarPitCactusSmall1>(), (ushort)ModContent.TileType<TarPitCactusSmall2>(), (ushort)ModContent.TileType<TarPitCactusSmall3>() };
+
+								for (int newX = i - 5; newX <= i + 5; newX++)
+								{
+									for (int newY = j - 1; newY <= j + 3; newY++)
+									{
+										if (WorldGen.genRand.NextBool())
+										{
+											TileGlobal.PlaceObject(newX, newY - 1, WorldGen.genRand.Next(Cactuses));
+										}
+									}
+								}
+							}
+						}
+
+						if (CanPlaceTarAmbientTile(i, j))
+						{
+							if (WorldGen.genRand.NextBool(3))
+							{
+								ushort[] Blobs = new ushort[] { (ushort)ModContent.TileType<TarBlob1>(), (ushort)ModContent.TileType<TarBlob2>(),
+								(ushort)ModContent.TileType<TarBlob3>(), (ushort)ModContent.TileType<TarBlob4>() };
+
+								TileGlobal.PlaceObject(i, j - 1, WorldGen.genRand.Next(Blobs));
+							}
+							if (WorldGen.genRand.NextBool(3))
+							{
+								ushort[] HangingBlobs = new ushort[] { (ushort)ModContent.TileType<TarHanging1>(), (ushort)ModContent.TileType<TarHanging2>(), (ushort)ModContent.TileType<TarHanging3>() };
+
+								TileGlobal.PlaceObject(i, j + 1, WorldGen.genRand.Next(HangingBlobs));
+							}
 						}
 
 						//big piles
@@ -324,95 +335,6 @@ namespace Spooky.Content.Generation
 				{
 					Vector2 Origin = new Vector2(i - 1, start.Y - RandomOffset);
 					StructureHelper.API.Generator.GenerateStructure("Content/Structures/TarPits/Mineshaft" + WorldGen.genRand.Next(1, 9) + ".shstruct", Origin.ToPoint16(), Mod);
-				}
-			}
-		}
-
-		public void PlaceBridgeAcross(Point start, bool Minecart)
-		{
-			Point end = new Point();
-
-			bool CanPlace = true;
-			bool FoundPosAcross = false;
-			int numTilesInGap = 0;
-
-			//first, do a horizontal check until a wall on the other side is hit
-			for (int i = start.X; i <= start.X + 50; i++)
-			{
-				if (WorldGen.SolidTile(i, start.Y) && !WorldGen.SolidTile(i - 1, start.Y) && numTilesInGap >= 30)
-				{
-					end = new Point(i, start.Y);
-					FoundPosAcross = true;
-					break;
-				}
-				else
-				{
-					numTilesInGap++;
-				}
-			}
-
-			//if a position is found on the other side, do some additional checks
-			if (FoundPosAcross)
-			{
-				//make sure the other side is also high enough from any ground below
-				for (int CheckY = start.Y; CheckY <= start.Y + 6; CheckY++)
-				{
-					if (WorldGen.SolidTile(end.X - 1, CheckY) || Main.tile[end.X - 1, CheckY].LiquidAmount > 0)
-					{
-						CanPlace = false;
-					}
-				}
-
-				//check if theres no other mineshaft hallways on both sides of where the bridge will be
-				for (int i = start.X - 8; i <= start.X + 8; i++)
-				{
-					for (int j = start.Y - 8; j <= start.Y + 8; j++)
-					{
-						if (Main.tile[i, j].TileType == ModContent.TileType<SpookyWood>())
-						{
-							CanPlace = false;
-						}
-					}
-				}
-				for (int i = end.X - 8; i <= end.X + 8; i++)
-				{
-					for (int j = end.Y - 8; j <= end.Y + 8; j++)
-					{
-						if (Main.tile[i, j].TileType == ModContent.TileType<SpookyWood>())
-						{
-							CanPlace = false;
-						}
-					}
-				}
-			}
-
-			//if it can place and a valid position is found then place everything
-			if (FoundPosAcross && CanPlace)
-			{
-				Vector2 Origin1 = new Vector2(start.X - 3, start.Y - 3);
-				StructureHelper.API.Generator.GenerateStructure("Content/Structures/TarPits/Mineshaft" + WorldGen.genRand.Next(1, 9) + ".shstruct", Origin1.ToPoint16(), Mod);
-
-				Vector2 Origin2 = new Vector2(end.X + 3, start.Y - 3);
-				StructureHelper.API.Generator.GenerateStructure("Content/Structures/TarPits/Mineshaft" + WorldGen.genRand.Next(1, 9) + ".shstruct", Origin2.ToPoint16(), Mod);
-
-				int ExtraFluff = Minecart ? 2 : 1;
-				for (int i = start.X - ExtraFluff; i <= end.X + ExtraFluff + 1; i++)
-				{
-					if (Minecart)
-					{
-						WorldGen.KillTile(i, start.Y - 1);
-						WorldGen.KillTile(i, start.Y);
-						WorldGen.KillTile(i, start.Y + 1);
-						WorldGen.PlaceTile(i + 1, start.Y + 2, TileID.MinecartTrack);
-					}
-					else
-					{
-						WorldGen.KillTile(i, start.Y - 1);
-						WorldGen.KillTile(i, start.Y);
-						WorldGen.KillTile(i, start.Y + 1);
-						WorldGen.KillTile(i, start.Y + 2);
-						WorldGen.PlaceTile(i + 1, start.Y + 3, ModContent.TileType<OldWoodPlatform>());
-					}
 				}
 			}
 		}
@@ -484,15 +406,39 @@ namespace Spooky.Content.Generation
 				}
 			}
 
-			for (int i = PositionX - 3; i <= PositionX + 3; i++)
+			for (int i = PositionX - 12; i <= PositionX + 12; i++)
 			{
-				if (Main.tile[i, PositionY].TileType == ModContent.TileType<DesertSand>() && Main.tile[i, PositionY - 1].HasTile)
+				if (Main.tile[i, PositionY + 1].TileType != ModContent.TileType<DesertSand>())
+				{
+					return false;
+				}
+			}
+			for (int i = PositionX - 7; i <= PositionX + 7; i++)
+			{
+				if (Main.tile[i, PositionY - 1].HasTile)
 				{
 					return false;
 				}
 			}
 
 			return true;
+		}
+
+		//dont allow tar blobs to place away from lakes
+		public static bool CanPlaceTarAmbientTile(int X, int Y)
+		{
+			for (int i = X - 15; i < X + 15; i++)
+			{
+				for (int j = Y - 15; j < Y + 15; j++)
+				{
+					if (Main.tile[i, j].LiquidAmount > 0 && Main.tile[i, j].LiquidType == LiquidID.Water)
+					{
+						return true;
+					}
+				}
+			}
+
+			return false;
 		}
 
 		//dont allow cactuses to naturally grow too close to each other
@@ -532,10 +478,12 @@ namespace Spooky.Content.Generation
 		public bool CanPlaceBiome(int PositionX, int PositionY, int SizeX, int NumRows)
 		{
 			int numDesertTiles = 0;
-			for (int i = PositionX - SizeX; i < PositionX + SizeX; i++)
+			for (int i = PositionX - SizeX - 30; i < PositionX + SizeX + 30; i++)
 			{
-				for (int j = PositionY; j < PositionY + (30 * NumRows) - 10; j++)
+				for (int j = PositionY - 15; j < PositionY + (30 * NumRows) + 15; j++)
 				{
+					Tile tile = Main.tile[i, j];
+
 					int[] ValidWalls = { WallID.Sandstone, WallID.HardenedSand };
 
 					if (WorldGen.InWorld(i, j) && Main.tile[i, j].HasTile && ValidWalls.Contains(Main.tile[i, j].WallType))
@@ -543,9 +491,9 @@ namespace Spooky.Content.Generation
 						numDesertTiles++;
 					}
 
-					int[] InvalidTiles = { ModContent.TileType<CatacombBrick1>(), ModContent.TileType<CatacombBrick2>() };
+					int[] InvalidTiles = { TileID.LihzahrdBrick, ModContent.TileType<CatacombBrick1>(), ModContent.TileType<CatacombBrick2>(), ModContent.TileType<CatacombBrick3>() };
 
-					if (WorldGen.InWorld(i, j) && Main.tile[i, j].HasTile && InvalidTiles.Contains(Main.tile[i, j].TileType))
+					if (WorldGen.InWorld(i, j) && Main.tile[i, j].HasTile && (InvalidTiles.Contains(Main.tile[i, j].TileType) || Main.tileDungeon[tile.TileType] || Main.wallDungeon[tile.WallType]))
 					{
 						return false;
 					}

@@ -17,7 +17,7 @@ namespace Spooky.Content.Tiles.Catacomb.Furniture
 			Main.tileLighted[Type] = true;
 			TileObjectData.newTile.CopyFrom(TileObjectData.StyleSmallCage);
 			TileObjectData.addTile(Type);
-			AddMapEntry(new Color(93, 62, 39));
+			AddMapEntry(new Color(83, 82, 70));
             DustType = DustID.WoodFurniture;
 			HitSound = SoundID.Dig;
 		}

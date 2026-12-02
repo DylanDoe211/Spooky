@@ -22,7 +22,7 @@ namespace Spooky.Content.Tiles.Minibiomes.Vegetable.Ambient
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style3x2);
 			TileObjectData.newTile.Width = 2;
 			TileObjectData.newTile.Height = 4;
-			TileObjectData.newTile.Origin = new Point16(3, 1);
+			TileObjectData.newTile.Origin = new Point16(1, 1);
 			TileObjectData.newTile.CoordinateHeights = new int[] { 16, 16, 16, 16 };
             TileObjectData.newTile.AnchorTop = new AnchorData(AnchorType.SolidTile, TileObjectData.newTile.Width, 0);
             TileObjectData.newTile.AnchorBottom = default(AnchorData);

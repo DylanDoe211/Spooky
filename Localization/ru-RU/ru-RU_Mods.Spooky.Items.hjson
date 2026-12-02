@@ -731,6 +731,11 @@ CatacombKey3: {
 	Tooltip: Отпирает оранжевый барьер катакомб
 }
 
+EvilHorn: {
+	// DisplayName: His Horn
+	// Tooltip: A twisted and contorted horn, it does not belong in this world
+}
+
 PlantChunk: {
 	DisplayName: Кусок растения
 	Tooltip: Кусок живой растительной материи
@@ -829,6 +834,15 @@ DaffodilStaff: {
 		Призывает мощную растительную руку, которая даёт оплеухи вашим врагам
 		Одновременно может существовать только две руки
 		'''
+}
+
+EvilBranch: {
+	// DisplayName: Branch of the Dark Woods
+	/* Tooltip:
+		'''
+		His horn grows, like a parasite
+		Attacks with forbidden magic that weakens enemies with each strike
+		''' */
 }
 
 FemurFracture: {
@@ -4910,6 +4924,61 @@ UpperCatacombWorkBenchItem: {
 	Tooltip: ""
 }
 
+CadaverCatacombItem: {
+	// DisplayName: Cadaver Catacomb
+	// Tooltip: ""
+}
+
+BookshelfItem: {
+	// DisplayName: Tomb Bookshelf
+	// Tooltip: ""
+}
+
+LibraryCandleItem: {
+	// DisplayName: Occult Candle
+	// Tooltip: ""
+}
+
+TombBooksItem: {
+	// DisplayName: Tomb Book
+	// Tooltip: ""
+}
+
+PottedFungus1Item: {
+	// Tooltip: ""
+	// DisplayName: Potted Bleeding Fungus
+}
+
+PottedFungus2Item: {
+	// DisplayName: Potted Cage Fungus
+	// Tooltip: ""
+}
+
+PottedFungus3Item: {
+	// DisplayName: Potted Finger Fungus
+	// Tooltip: ""
+}
+
+PottedFungus4Item: {
+	// DisplayName: Potted Root Fungus
+	// Tooltip: ""
+}
+
+SigilBannerGreenItem: {
+	// DisplayName: Warlock Sigil Banner
+	// Tooltip: ""
+}
+
+SigilBannerPurpleItem: {
+	// DisplayName: Necromancy Sigil Banner
+	// Tooltip: ""
+}
+
+SigilBannerRedItem: {
+	// DisplayName: Pyromancy Sigil Banner
+	// Tooltip: ""
+}
+
 CatacombBrick1Item: {
 	DisplayName: Серый кирпич катакомб
 	Tooltip: ""
@@ -4948,6 +5017,41 @@ CatacombFlooringItem: {
 GildedBrickItem: {
 	DisplayName: Позолоченный кирпич
 	Tooltip: ""
+}
+
+CatacombBrick3Item: {
+	// DisplayName: Mausoleum Brick
+	// Tooltip: ""
+}
+
+CatacombBrickWall3Item: {
+	// DisplayName: Mausoleum Brick Wall
+	// Tooltip: ""
+}
+
+CatacombBrickWall3UnsafeItem: {
+	// DisplayName: Evil Mausoleum Brick Wall
+	// Tooltip: ""
+}
+
+CatacombSlabItem: {
+	// DisplayName: Mausoleum Slab
+	// Tooltip: ""
+}
+
+CatacombBrickPlatform3Item: {
+	// DisplayName: Mausoleum Brick Platform
+	// Tooltip: ""
+}
+
+FungusDirtItem: {
+	// DisplayName: Fungal Dirt
+	// Tooltip: ""
+}
+
+FungusDirtWallItem: {
+	// DisplayName: Fungal Dirt Wall
+	// Tooltip: ""
 }
 
 CemeteryBiomeChestItem: {
@@ -5462,6 +5566,11 @@ CatacombBox: {
 CatacombBox2: {
 	DisplayName: Музыкальная шкатулка (Нижние катакомбы)
 	Tooltip: "[c/FF8D00:Deep Dive To The Catacombs] за авторством: BananaLizard"
+}
+
+CatacombBox3: {
+	// DisplayName: Music Box (Mausoleum)
+	// Tooltip: "[c/FF8D00:Lower, Deeper, Yet Danker] by BananaLizard"
 }
 
 CemeteryBox: {
@@ -6127,6 +6236,51 @@ PikminPaintingItem: {
 PumpkinPaintingItem: {
 	DisplayName: Картина «Тупая ах-х тыква»
 	Tooltip: «Tortilla»
+}
+
+EntityPaintingItem: {
+	// DisplayName: His Forest
+	// Tooltip: "'Tortilla'"
+}
+
+LadybugPaintingItem: {
+	// DisplayName: Coccinellidae Devouring Its Son
+	// Tooltip: "'Tortilla'"
+}
+
+MushroomCirclePaintingItem: {
+	// DisplayName: Fairy Circle
+	// Tooltip: "'Tortilla'"
+}
+
+RuneTabletPaintingItem: {
+	// DisplayName: Tablet of Glyphs
+	// Tooltip: ""
+}
+
+SmilePaintingItem: {
+	// DisplayName: Crooked Laugh
+	// Tooltip: "'Tortilla'"
+}
+
+SnailPaintingItem: {
+	// DisplayName: Escargot
+	// Tooltip: "'Tortilla'"
+}
+
+DropbearPaintingItem: {
+	// DisplayName: Dropbear
+	// Tooltip: "'Tortilla'"
+}
+
+FeltPeoplePaintingItem: {
+	// DisplayName: Happy People
+	// Tooltip: "'Tortilla'"
+}
+
+LunacidPaintingItem: {
+	// DisplayName: Lunacy
+	// Tooltip: "'Tortilla'"
 }
 
 CemeteryPylonItem: {

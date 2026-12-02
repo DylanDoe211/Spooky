@@ -6,6 +6,7 @@ using Terraria.GameContent.ItemDropRules;
 using System.Collections.Generic;
 
 using Spooky.Content.Biomes;
+using Spooky.Content.NPCs.Boss.BigBone;
 using Spooky.Content.NPCs.Boss.Daffodil;
 using Spooky.Content.NPCs.Boss.Orroboro;
 using Spooky.Content.NPCs.Boss.SpookySpirit;
@@ -134,7 +135,7 @@ namespace Spooky.Core
                 {
                     NPC npc = info.npc;
 
-                    if (!Flags.CatacombKey3 && npc.type == NPCID.Golem)
+                    if (!Flags.CatacombKey3 && npc.type == ModContent.NPCType<BigBone>())
                     {
                         return true;
                     }

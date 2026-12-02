@@ -15,6 +15,7 @@ namespace Spooky.Content.NPCs.Boss.Daffodil
 
         public override void SetStaticDefaults()
         {
+            NPCID.Sets.MustAlwaysDraw[NPC.type] = true;
             NPCID.Sets.NPCBestiaryDrawOffset[NPC.type] = new NPCID.Sets.NPCBestiaryDrawModifiers() { Hide = true };
         }
 
@@ -82,7 +83,7 @@ namespace Spooky.Content.NPCs.Boss.Daffodil
 
         public override void AI()
         {
-            NPC.velocity *= 0;
+            NPC.velocity = Vector2.Zero;
         }
     }
 }

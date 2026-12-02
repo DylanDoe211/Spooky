@@ -16,39 +16,20 @@ namespace Spooky.Content.Tiles.SpookyBiome
 	{
 		public override void SetStaticDefaults()
 		{
-            TileID.Sets.Grass[Type] = true;
-            TileID.Sets.CanBeDugByShovel[Type] = true;
-			TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
-			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<SpookyDirt>();
             Main.tileMergeDirt[Type] = true;
             Main.tileBlendAll[Type] = true;
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
+            TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false;
+			TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
+			TileID.Sets.ChecksForMerge[Type] = true;
+			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<SpookyDirt>();
             AddMapEntry(new Color(78, 120, 48));
-            RegisterItemDrop(ModContent.ItemType<SpookyDirtItem>());
             DustType = ModContent.DustType<SpookyGrassDustGreen>();
             MineResist = 0.1f;
-		}
-
-        public override bool CanExplode(int i, int j)
-		{
-			WorldGen.KillTile(i, j, false, false, true); //Makes the tile completely go away instead of reverting to dirt
-			return true;
-		}
-
-        public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-		{
-			if (!fail && !WorldGen.gen)
-			{
-				fail = true;
-				Framing.GetTileSafely(i, j).TileType = (ushort)ModContent.TileType<SpookyDirt>();
-			}
-		}
-
-        public override bool CanReplace(int i, int j, int tileTypeBeingPlaced)
-		{
-			return tileTypeBeingPlaced != ModContent.TileType<SpookyDirt>();
 		}
 
         public override void RandomUpdate(int i, int j)

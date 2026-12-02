@@ -18,7 +18,6 @@ namespace Spooky.Content.Tiles.Cemetery.Furniture
         public override void SetStaticDefaults()
         {
             Main.tileFrameImportant[Type] = true;
-			Main.tileLighted[Type] = true;
 			Main.tileSolid[Type] = false;
 			TileObjectData.newTile.Width = 1;
 			TileObjectData.newTile.Height = 2;	

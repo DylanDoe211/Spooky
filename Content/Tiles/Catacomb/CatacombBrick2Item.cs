@@ -2,7 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-using Spooky.Content.Tiles.Catacomb.Furniture;
+using Spooky.Content.Tiles.Catacomb.Furniture2;
 using Spooky.Content.Tiles.Cemetery;
 
 namespace Spooky.Content.Tiles.Catacomb

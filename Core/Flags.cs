@@ -130,6 +130,7 @@ namespace Spooky.Core
         public static bool CatacombKey2 = false;
         public static bool CatacombKey3 = false;
 		public static bool OldHunterRevived = false;
+		public static bool EscapedDeath = false;
         public static bool encounteredMan = false;
 
         public override void ClearWorld()
@@ -207,6 +208,7 @@ namespace Spooky.Core
             CatacombKey2 = false;
             CatacombKey3 = false;
 			OldHunterRevived = false;
+			EscapedDeath = false;
             encounteredMan = false;
 		}
 
@@ -316,6 +318,7 @@ namespace Spooky.Core
 			tag[nameof(CatacombKey2)] = CatacombKey2;
 			tag[nameof(CatacombKey3)] = CatacombKey3;
 			tag[nameof(OldHunterRevived)] = OldHunterRevived;
+			tag[nameof(EscapedDeath)] = EscapedDeath;
 			tag[nameof(encounteredMan)] = encounteredMan;
         }
 
@@ -428,6 +431,7 @@ namespace Spooky.Core
 			CatacombKey2 = tag.GetBool(nameof(CatacombKey2));
 			CatacombKey3 = tag.GetBool(nameof(CatacombKey3));
 			OldHunterRevived = tag.GetBool(nameof(OldHunterRevived));
+			EscapedDeath = tag.GetBool(nameof(EscapedDeath));
 			encounteredMan = tag.GetBool(nameof(encounteredMan));
 		}
 
@@ -480,8 +484,8 @@ namespace Spooky.Core
 			writer.WriteFlags(OldHunterQuest1, OldHunterQuest2, OldHunterQuest3, OldHunterQuest4, OldHunterQuest5, OldHunterQuest6, OldHunterQuest7, OldHunterQuest8);
 
 			//misc stuff
-			writer.WriteFlags(SpookyBackgroundAlt, CemeteryBackgroundAlt, CatacombKey1, CatacombKey2, CatacombKey3, RaveyardHappening, GuaranteedRaveyard, SporeEventHappening);
-			writer.WriteFlags(OldHunterRevived, encounteredMan);
+			writer.WriteFlags(SpookyBackgroundAlt, CemeteryBackgroundAlt, CatacombKey1, CatacombKey2, CatacombKey3, RaveyardHappening, GuaranteedRaveyard);
+			writer.WriteFlags(SporeEventHappening, OldHunterRevived, EscapedDeath, encounteredMan);
 			writer.Write(SporeEventTimeLeft);
 			writer.Write(SporeFogIntensity);
         }
@@ -535,8 +539,8 @@ namespace Spooky.Core
 			reader.ReadFlags(out OldHunterQuest1, out OldHunterQuest2, out OldHunterQuest3, out OldHunterQuest4, out OldHunterQuest5, out OldHunterQuest6, out OldHunterQuest7, out OldHunterQuest8);
 
 			//misc stuff
-			reader.ReadFlags(out SpookyBackgroundAlt, out CemeteryBackgroundAlt, out CatacombKey1, out CatacombKey2, out CatacombKey3, out RaveyardHappening, out GuaranteedRaveyard, out SporeEventHappening);
-			reader.ReadFlags(out OldHunterRevived, out encounteredMan);
+			reader.ReadFlags(out SpookyBackgroundAlt, out CemeteryBackgroundAlt, out CatacombKey1, out CatacombKey2, out CatacombKey3, out RaveyardHappening, out GuaranteedRaveyard);
+			reader.ReadFlags(out SporeEventHappening, out OldHunterRevived, out EscapedDeath, out encounteredMan);
 			SporeEventTimeLeft = reader.ReadInt32();
 			SporeFogIntensity = reader.ReadSingle();
 		}

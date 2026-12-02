@@ -189,18 +189,16 @@ namespace Spooky.Content.Tiles.Shipyard.Tree
             if (Framing.GetTileSafely(i, j).TileFrameX == 36 && closer)
             {
                 double WindIntensity = Math.Abs(Main.WindForVisuals);
-                int ChanceToSpawnLeaf = 200 - ((int)WindIntensity * 165);
-                if (WindIntensity > 0.5f && Main.rand.NextBool(ChanceToSpawnLeaf))
+                float LeafChanceSubtract = 50f * (float)WindIntensity;
+                int ChanceToSpawnLeaf = 50 - (int)LeafChanceSubtract;
+				ChanceToSpawnLeaf = Math.Max(3, ChanceToSpawnLeaf);
+                if (WindIntensity > 0.2f && Main.rand.NextBool(ChanceToSpawnLeaf))
                 {
                     int frame = Framing.GetTileSafely(i, j).TileFrameY / 18;
 
-                    int MaxLeaves = WindIntensity > 1f ? Main.rand.Next(0, 3) : Main.rand.Next(0, 2);
-                    for (int numLeaves = 0; numLeaves <= MaxLeaves; numLeaves++)
-                    {
-                        int[] Leaves = new int[] { ModContent.GoreType<LeafMangroveOrange>(), ModContent.GoreType<LeafMangroveBlue>(), ModContent.GoreType<LeafMangroveYellow>() };
+                    int[] Leaves = new int[] { ModContent.GoreType<LeafMangroveOrange>(), ModContent.GoreType<LeafMangroveBlue>(), ModContent.GoreType<LeafMangroveYellow>() };
 
-                        Gore.NewGore(null, new Vector2((i * 16) + Main.rand.Next(-50, 50), (j * 16) + Main.rand.Next(-100, -25)), Vector2.Zero, Leaves[frame / 3], 1f);
-                    }
+                    Gore.NewGore(null, new Vector2((i * 16) + Main.rand.Next(-50, 50), (j * 16) + Main.rand.Next(-100, -25)), Vector2.Zero, Leaves[frame / 3], 1f);
                 }
             }
 		}

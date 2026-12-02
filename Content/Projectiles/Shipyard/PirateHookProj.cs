@@ -7,6 +7,7 @@ using ReLogic.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.IO;
 using System.Collections.Generic;
 
 using Spooky.Core;
@@ -30,6 +31,42 @@ namespace Spooky.Content.Projectiles.Shipyard
 
 		private static Asset<Texture2D> ProjTexture;
 		private static Asset<Texture2D> TrailTexture;
+
+		public override void SendExtraAI(BinaryWriter writer)
+        {
+			//vector2 
+			writer.WriteVector2(direction);
+
+            //bools
+            writer.Write(initialized);
+			writer.Write(flip);
+			writer.Write(ShotProjectile);
+
+			//int
+			writer.Write(SwingDirection);
+
+			//floats
+            writer.Write(SwingRadians);
+			writer.Write(rotation);
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+			//vector2
+			direction = reader.ReadVector2();
+
+            //bools
+            initialized = reader.ReadBoolean();
+			flip = reader.ReadBoolean();
+			ShotProjectile = reader.ReadBoolean();
+
+			//int
+			SwingDirection = reader.ReadInt32();
+
+			//floats
+            SwingRadians = reader.ReadSingle();
+			rotation = reader.ReadSingle();
+        }
 
 		public override void SetStaticDefaults()
 		{

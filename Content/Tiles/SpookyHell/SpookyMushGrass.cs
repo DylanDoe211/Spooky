@@ -13,39 +13,22 @@ namespace Spooky.Content.Tiles.SpookyHell
     {
         public override void SetStaticDefaults()
         {
-            TileID.Sets.Grass[Type] = true;
-            TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
-            TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<SpookyMush>();
             Main.tileMergeDirt[Type] = true;
             Main.tileBlendAll[Type] = true;
-            Main.tileSolid[Type] = true;
-            Main.tileBlockLight[Type] = true;
+			Main.tileSolid[Type] = true;
+			Main.tileBlockLight[Type] = true;
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
+            TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false;
+			TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
+			TileID.Sets.ChecksForMerge[Type] = true;
+			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<SpookyMush>();
             AddMapEntry(new Color(188, 87, 82));
             RegisterItemDrop(ModContent.ItemType<SpookyMushItem>());
             DustType = DustID.Blood;
             HitSound = SoundID.Dig;
             MineResist = 0.1f;
-		}
-
-        public override bool CanExplode(int i, int j)
-		{
-			WorldGen.KillTile(i, j, false, false, true); //Makes the tile completely go away instead of reverting to dirt
-			return true;
-		}
-
-        public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-		{
-			if (!fail && !WorldGen.gen)
-			{
-				fail = true;
-				Framing.GetTileSafely(i, j).TileType = (ushort)ModContent.TileType<SpookyMush>();
-			}
-		}
-
-        public override bool CanReplace(int i, int j, int tileTypeBeingPlaced)
-		{
-			return tileTypeBeingPlaced != ModContent.TileType<SpookyMush>();
 		}
 
         public override void AnimateIndividualTile(int type, int i, int j, ref int frameXOffset, ref int frameYOffset)

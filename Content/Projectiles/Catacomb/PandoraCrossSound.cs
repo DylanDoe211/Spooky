@@ -37,7 +37,7 @@ namespace Spooky.Content.Projectiles.Catacomb
             {
                 Vector2 circular = new Vector2(Main.rand.NextFloat(1f, 1f), Main.rand.NextFloat(1f, 1f)).RotatedBy(MathHelper.ToRadians(i));
 
-                Main.EntitySpriteDraw(ProjTexture.Value, vector + circular, rectangle, color, Projectile.rotation, drawOrigin, Projectile.ai[0] / 47, SpriteEffects.None, 0);
+                Main.EntitySpriteDraw(ProjTexture.Value, vector + circular, rectangle, color * 0.2f, Projectile.rotation, drawOrigin, Projectile.ai[0] / 47, SpriteEffects.None, 0);
             }
 
             return false;

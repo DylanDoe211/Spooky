@@ -53,7 +53,7 @@ namespace Spooky.Content.Projectiles.Catacomb
 						Vector2 lineDirection = new Vector2(Direction.X, Direction.Y);
 
 						Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center.X, Projectile.Center.Y, 0, 0,
-						ModContent.ProjectileType<BowFlowerThorn>(), Projectile.damage, 0, Main.myPlayer, lineDirection.ToRotation() + MathHelper.Pi, -16 * 60);
+						ModContent.ProjectileType<BowFlowerThorn>(), Projectile.damage, 0, Projectile.owner, lineDirection.ToRotation() + MathHelper.Pi, -16 * 60);
 					}
 
 					Projectile.ai[1] = 1;

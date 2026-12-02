@@ -70,7 +70,7 @@ namespace Spooky.Content.Items.BossSummon
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient(ItemID.BeetleHusk, 2)
+            .AddIngredient(ItemID.BeetleHusk, 1)
             .AddIngredient(ItemID.Bone, 25)
             .AddIngredient(ItemID.DirtBlock, 100)
             .AddTile(TileID.DemonAltar)

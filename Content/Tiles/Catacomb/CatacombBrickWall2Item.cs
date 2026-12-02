@@ -2,6 +2,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Spooky.Core;
+
 namespace Spooky.Content.Tiles.Catacomb
 {
     [LegacyName("CatacombBrickWall2SafeItem")]

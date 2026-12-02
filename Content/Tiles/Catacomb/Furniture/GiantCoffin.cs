@@ -12,6 +12,7 @@ using Spooky.Content.Items.Catacomb;
 using Spooky.Content.Items.Catacomb.Misc;
 using Spooky.Content.Items.Slingshots.Ammo;
 using Spooky.Content.Items.SpookyBiome;
+using Spooky.Content.Tiles.Catacomb.Furniture2;
 
 namespace Spooky.Content.Tiles.Catacomb.Furniture
 {

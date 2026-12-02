@@ -469,7 +469,7 @@ namespace Spooky.Content.Generation
 						numJungleTiles++;
 					}
 
-					int[] InvalidTiles = { TileID.LihzahrdBrick, TileID.Hive, ModContent.TileType<CatacombBrick1>(), ModContent.TileType<CatacombBrick2>(),
+					int[] InvalidTiles = { TileID.LihzahrdBrick, TileID.Hive, ModContent.TileType<CatacombBrick1>(), ModContent.TileType<CatacombBrick2>(), ModContent.TileType<CatacombBrick3>(),
 					ModContent.TileType<JungleSoilGrass>(), ModContent.TileType<JungleSoil>(), ModContent.TileType<JungleMoss>() };
 
 					if (WorldGen.InWorld(i, j) && Main.tile[i, j].HasTile && InvalidTiles.Contains(Main.tile[i, j].TileType))
