@@ -21,7 +21,7 @@ namespace Spooky.Content.Projectiles.SpookyBiome
 		{
 			Projectile.width = 32;
             Projectile.height = 34;
-            Projectile.localNPCHitCooldown = 40;
+            Projectile.localNPCHitCooldown = 60;
             Projectile.usesLocalNPCImmunity = true;
 			Projectile.friendly = true;
             Projectile.hostile = false;

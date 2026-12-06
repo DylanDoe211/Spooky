@@ -21,6 +21,10 @@ General Changes:
 -Big bone no longer lifts the curse of the catacombs when defeated, there is now another way to do this
 -Increased daffodil's health from 22000 -> 26000, and defense from 25 -> 30
 -Freaky fertilizer now only needs one beetle husk to craft
+-Nerfed witch's brew damage from 35 -> 30
+-Individual witch's brew gas clouds now have a slightly longer delay before they can hit enemies again
+-Buffed possessed shotgun damage from 42 -> 50
+-Possessed shotgun ghosts now have local immunity frames and can now go through blocks
 -Made the cross accessory sound blast projectile less bright
 -Improved outline visuals for grug the gargoyle when it is attacking
 -Spooky mod critters are now unlocked in the bestiary when you go near them like terraria's critters are

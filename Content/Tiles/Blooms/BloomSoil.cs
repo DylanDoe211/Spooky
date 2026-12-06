@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.DataStructures;
 using Microsoft.Xna.Framework;
 
 namespace Spooky.Content.Tiles.Blooms
@@ -18,6 +19,20 @@ namespace Spooky.Content.Tiles.Blooms
             AddMapEntry(new Color(107, 72, 71));
             DustType = DustID.Mud;
 			MineResist = 0.65f;
+		}
+
+		public override void PostTileFrame(int i, int j, int up, int down, int left, int right, int upLeft, int upRight, int downLeft, int downRight)
+		{
+			var tile = Main.tile[i, j];
+
+			if (Main.rand.NextBool(5) && tile.TileFrameX is 18 or 36 or 54 && tile.TileFrameY is 18) //Plain center frames
+			{
+				Point16 result = new(18 * 7, 18 * 12);
+				int random = Main.rand.Next(3);
+
+				tile.TileFrameX = (short)(result.X + 18 * random);
+				tile.TileFrameY = result.Y;
+			}
 		}
 	}
 }

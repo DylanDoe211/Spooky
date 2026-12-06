@@ -15,7 +15,7 @@ namespace Spooky.Content.Items.SpookyBiome
     {
         public override void SetDefaults()
         {
-            Item.damage = 35;
+            Item.damage = 30;
             Item.DamageType = DamageClass.Melee;
             Item.autoReuse = true; 
             Item.noMelee = true;
