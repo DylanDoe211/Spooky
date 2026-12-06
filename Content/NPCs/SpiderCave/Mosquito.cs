@@ -4,6 +4,8 @@ using Terraria.ModLoader;
 using Terraria.GameContent.Bestiary;
 using System.Collections.Generic;
 
+using Spooky.Core;
+
 namespace Spooky.Content.NPCs.SpiderCave
 {
 	public class Mosquito1 : ModNPC
@@ -12,6 +14,7 @@ namespace Spooky.Content.NPCs.SpiderCave
 		{
 			Main.npcFrameCount[NPC.type] = 3;
             NPCID.Sets.CountsAsCritter[NPC.type] = true;
+			NPCGlobal.BestiaryUnlockBeingNearby[Type] = true;
 		}
 
 		public override void SetDefaults()
@@ -32,6 +35,7 @@ namespace Spooky.Content.NPCs.SpiderCave
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) 
         {
+			bestiaryEntry.UIInfoProvider = new CritterUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type]);
 			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> 
             {
 				new FlavorTextBestiaryInfoElement("Mods.Spooky.Bestiary.Mosquito1"),
@@ -64,6 +68,7 @@ namespace Spooky.Content.NPCs.SpiderCave
 	{
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) 
         {
+			bestiaryEntry.UIInfoProvider = new CritterUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type]);
 			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> 
             {
 				new FlavorTextBestiaryInfoElement("Mods.Spooky.Bestiary.Mosquito2"),
@@ -76,6 +81,7 @@ namespace Spooky.Content.NPCs.SpiderCave
 	{
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) 
         {
+			bestiaryEntry.UIInfoProvider = new CritterUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type]);
 			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> 
             {
 				new FlavorTextBestiaryInfoElement("Mods.Spooky.Bestiary.Mosquito3"),

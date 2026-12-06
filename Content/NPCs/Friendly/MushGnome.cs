@@ -76,23 +76,6 @@ namespace Spooky.Content.NPCs.Friendly
             }
         }
 
-        /*
-        public override bool CanChat() 
-        {
-			return true;
-		}
-
-        public override void SetChatButtons(ref string button, ref string button2)
-		{
-			button = "";
-		}
-
-        public override string GetChat()
-		{
-			return Language.GetTextValue("Mods.Spooky.Dialogue.PartySkeleton.Dialogue" + dialogueStyle.ToString());
-		}
-        */
-
         public override void AI()
         {
             NPC.spriteDirection = NPC.direction = NPC.velocity.X <= 0 ? -1 : 1;

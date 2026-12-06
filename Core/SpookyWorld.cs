@@ -15,7 +15,7 @@ using Spooky.Content.NPCs.Boss.Daffodil;
 using Spooky.Content.NPCs.Boss.OldHunter;
 using Spooky.Content.NPCs.EggEvent;
 using Spooky.Content.NPCs.Friendly;
-using Spooky.Content.NPCs.Minibiomes.Ocean;
+using Spooky.Content.NPCs.Ocean;
 using Spooky.Content.NPCs.NoseCult;
 using Spooky.Content.NPCs.PandoraBox;
 

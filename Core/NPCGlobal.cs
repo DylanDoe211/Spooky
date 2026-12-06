@@ -10,15 +10,15 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
 using System.Linq;
+using System.Collections.Generic;
 
-using Spooky.Content.Achievements;
 using Spooky.Content.Buffs;
 using Spooky.Content.Buffs.Debuff;
 using Spooky.Content.Buffs.WhipDebuff;
 using Spooky.Content.Items.Catacomb;
 using Spooky.Content.Items.Catacomb.Misc;
 using Spooky.Content.Items.Cemetery.Misc;
-using Spooky.Content.Items.Minibiomes.Armor;
+using Spooky.Content.Items.Vegetable.Armor;
 using Spooky.Content.Items.SpiderCave.Misc;
 using Spooky.Content.Items.SpookyBiome.Misc;
 using Spooky.Content.Items.SpookyHell.Misc;
@@ -30,7 +30,6 @@ using Spooky.Content.Projectiles.Blooms;
 using Spooky.Content.Projectiles.Catacomb;
 using Spooky.Content.Projectiles.SpiderCave;
 using Spooky.Content.Projectiles.SpookyBiome;
-using Spooky.Content.Projectiles.SpookyHell;
 using Spooky.Content.Tiles.Cemetery;
 using Spooky.Content.Tiles.SpiderCave;
 using Spooky.Content.Tiles.SpookyBiome;
@@ -55,6 +54,7 @@ namespace Spooky.Core
 		public bool NPCTamed = false; //use for all instances of a tameable animal in spooky mod
 
 		public static bool[] IsSpookyModMiniboss = NPCID.Sets.Factory.CreateBoolSet();
+		public static bool[] BestiaryUnlockBeingNearby = NPCID.Sets.Factory.CreateBoolSet();
 
 		private static Asset<Texture2D> HunterScarfMarkTexture;
 		private static Asset<Texture2D> PeacockIntimidatedTexture;
@@ -164,6 +164,29 @@ namespace Spooky.Core
 						}
 					}
 				}
+			}
+		}
+
+		private static readonly List<int> _wasSeen = new();
+		public static void ScanWorldForFinds(NPC npc)
+		{
+			if (_wasSeen.Contains(npc.netID))
+				return;
+
+			Rectangle hitbox = npc.Hitbox;
+			Rectangle playerHitbox = Main.LocalPlayer.HitboxForBestiaryNearbyCheck;
+			if (hitbox.Intersects(playerHitbox))
+			{
+				_wasSeen.Add(npc.netID);
+				Main.BestiaryTracker.Sights.SetWasSeenDirectly(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[npc.type]);
+			}
+		}
+
+		public override void AI(NPC npc)
+		{
+			if (BestiaryUnlockBeingNearby[npc.type])
+			{
+				ScanWorldForFinds(npc);
 			}
 		}
 

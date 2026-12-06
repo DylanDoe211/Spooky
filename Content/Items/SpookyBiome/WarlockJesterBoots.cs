@@ -1,14 +1,14 @@
-using Microsoft.Xna.Framework;
-using Spooky.Content.Items.Minibiomes.Christmas;
 using Terraria;
-using Terraria.Audio;
-using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.GameContent.Drawing;
+using Terraria.Audio;
+using Microsoft.Xna.Framework;
+
+using Spooky.Content.Items.Christmas;
 
 namespace Spooky.Content.Items.SpookyBiome
 {
-    //[AutoloadEquip(EquipType.Shoes)]
 	public class WarlockJesterBoots : ModItem
 	{
 		public override void SetDefaults()

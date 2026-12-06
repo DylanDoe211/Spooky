@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using Spooky.Core;
-using Spooky.Content.Items.Minibiomes.Christmas;
+using Spooky.Content.Items.Christmas;
 
 namespace Spooky.Content.Buffs
 {

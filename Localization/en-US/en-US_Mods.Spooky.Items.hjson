@@ -2055,7 +2055,7 @@ TarSurpriseEgg: {
 	DisplayName: Kinder Tar-prise Egg
 	Tooltip:
 		'''
-		Use at an extractinator for a surprise!
+		{$CommonItemTooltip.RightClickToOpen}
 		'Not FDA compliant'
 		'''
 }
@@ -6266,6 +6266,11 @@ FeltPeoplePaintingItem: {
 
 LunacidPaintingItem: {
 	DisplayName: Lunacy
+	Tooltip: "'Tortilla'"
+}
+
+BokePaintingItem: {
+	DisplayName: A Large Boke
 	Tooltip: "'Tortilla'"
 }
 

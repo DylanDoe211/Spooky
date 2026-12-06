@@ -11,7 +11,7 @@ using System.Collections.Generic;
 
 using Spooky.Core;
 using Spooky.Content.Achievements;
-using Spooky.Content.Items.Minibiomes.Christmas;
+using Spooky.Content.Items.Christmas;
 using Spooky.Content.Tiles.Pylon;
 using Spooky.Content.UserInterfaces;
 

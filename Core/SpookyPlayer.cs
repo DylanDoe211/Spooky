@@ -23,7 +23,7 @@ using Spooky.Content.Items.SpookyBiome.Misc;
 using Spooky.Content.Items.SpookyHell.Sentient;
 using Spooky.Content.NPCs.Boss.SpookFishron;
 using Spooky.Content.NPCs.SpookyHell;
-using Spooky.Content.Projectiles.Minibiomes.Ocean;
+using Spooky.Content.Projectiles.Ocean;
 using Spooky.Content.Projectiles.Sentient;
 using Spooky.Content.Projectiles.SpiderCave;
 using Spooky.Content.Projectiles.SpookyHell;
@@ -508,6 +508,12 @@ namespace Spooky.Core
 					{
 						itemDrop = ModContent.ItemType<TarGar>();
 					}
+
+                    //crate
+					if (attempt.rare && attempt.crate)
+					{
+						itemDrop = ModContent.ItemType<TarSurpriseEgg>();
+                    }
 				}
 
                 //fetid farms

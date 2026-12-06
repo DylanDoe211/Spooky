@@ -12,10 +12,10 @@ using System.Collections.Generic;
 
 using Spooky.Core;
 using Spooky.Content.Items.BossBags;
-using Spooky.Content.Items.Minibiomes.Christmas;
+using Spooky.Content.Items.Christmas;
 using Spooky.Content.NPCs.Friendly;
-using Spooky.Content.Tiles.Minibiomes.Christmas;
-using Spooky.Content.Tiles.Minibiomes.Christmas.Furniture;
+using Spooky.Content.Tiles.Christmas;
+using Spooky.Content.Tiles.Christmas.Furniture;
 using Spooky.Content.Tiles.Painting;
 
 namespace Spooky.Content.Generation

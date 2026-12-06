@@ -1,0 +1,39 @@
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ObjectData;
+using Terraria.DataStructures;
+using Terraria.Enums;
+using Terraria.Audio;
+using ReLogic.Content;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
+namespace Spooky.Content.Tiles.Desert.Ambient
+{
+    public class TarPitCactusSmall1 : ModTile
+    {
+        public override void SetStaticDefaults()
+        {
+            Main.tileSolid[Type] = false;
+            Main.tileFrameImportant[Type] = true;
+            Main.tileNoAttach[Type] = true;
+            TileID.Sets.BreakableWhenPlacing[Type] = true;
+            TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);
+			TileObjectData.newTile.Origin = new Point16(0, 1);
+            TileObjectData.newTile.DrawYOffset = 2;
+            TileObjectData.addTile(Type);
+            AddMapEntry(new Color(59, 100, 52));
+            DustType = DustID.Grass;
+            HitSound = SoundID.Dig;
+        }
+    }
+
+    public class TarPitCactusSmall2 : TarPitCactusSmall1
+    {
+    }
+
+    public class TarPitCactusSmall3 : TarPitCactusSmall1
+    {
+    }
+}

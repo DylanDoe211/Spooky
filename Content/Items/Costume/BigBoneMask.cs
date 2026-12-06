@@ -37,8 +37,9 @@ namespace Spooky.Content.Items.Costume
 			Vector2 origin = TextureRectangle.Size() / 2f;
 
 			Player player = drawInfo.drawPlayer;
+			int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
 			float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * player.gravDir;
-			Vector2 offset = new Vector2(0, (player.gravDir == -1 ? 11 : 0) + yOffset);
+			Vector2 offset = new Vector2(0, (flip == -1 ? 11 : 0) + yOffset);
 
 			Texture2D texToUse = drawInfo.drawPlayer.direction == -1 ? FlippedTexture.Value : HeadTexture.Value;
 

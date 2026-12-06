@@ -23,6 +23,7 @@ namespace Spooky.Content.NPCs.Shipyard
 		{
 			Main.npcFrameCount[NPC.type] = 6;
             NPCID.Sets.CountsAsCritter[NPC.type] = true;
+            NPCGlobal.BestiaryUnlockBeingNearby[Type] = true;
 
             NPCID.Sets.NPCBestiaryDrawOffset[NPC.type] = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
@@ -42,19 +43,20 @@ namespace Spooky.Content.NPCs.Shipyard
             NPC.npcSlots = 0.5f;
             NPC.noGravity = true;
             NPC.chaseable = false;
-            NPC.noTileCollide = true;
+			NPC.noTileCollide = true;
 			NPC.HitSound = SoundID.NPCHit1;
 			NPC.DeathSound = SoundID.NPCDeath6;
 			NPC.aiStyle = -1;
 			SpawnModBiomes = new int[1] { ModContent.GetInstance<Biomes.ShipyardBiome>().Type };
 		}
-
+        
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) 
         {
-			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> 
-            {
+            bestiaryEntry.UIInfoProvider = new CritterUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type]);
+			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement>
+			{
 				new FlavorTextBestiaryInfoElement("Mods.Spooky.Bestiary.BarreleyeFish"),
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
+				BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Times.NightTime,
 				new BestiaryBackgroundOverlay("Spooky/Content/Biomes/ShipyardBiomeNight_Background", Color.White)
 			});
 		}

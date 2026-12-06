@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 using Terraria.Localization;
 
 using Spooky.Content.Items.SpookyBiome;
-using Spooky.Content.Tiles.Minibiomes.Christmas;
+using Spooky.Content.Tiles.Christmas;
 using Spooky.Content.Tiles.Shipyard;
 using Spooky.Content.Tiles.SpiderCave;
 using Spooky.Content.Tiles.SpookyBiome;

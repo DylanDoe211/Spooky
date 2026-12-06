@@ -21,6 +21,7 @@ namespace Spooky.Content.NPCs.Shipyard
 		{
 			Main.npcFrameCount[NPC.type] = 4;
             NPCID.Sets.CountsAsCritter[NPC.type] = true;
+            NPCGlobal.BestiaryUnlockBeingNearby[Type] = true;
 
             NPCID.Sets.NPCBestiaryDrawOffset[NPC.type] = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
@@ -47,6 +48,7 @@ namespace Spooky.Content.NPCs.Shipyard
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) 
         {
+            bestiaryEntry.UIInfoProvider = new CritterUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type]);
 			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> 
             {
 				new FlavorTextBestiaryInfoElement("Mods.Spooky.Bestiary.Nudibranch"),

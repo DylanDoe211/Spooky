@@ -11,10 +11,10 @@ using System.Collections.Generic;
 
 using Spooky.Core;
 using Spooky.Content.Tiles.Catacomb;
-using Spooky.Content.Tiles.Minibiomes.Vegetable;
-using Spooky.Content.Tiles.Minibiomes.Vegetable.Ambient;
-using Spooky.Content.Tiles.Minibiomes.Vegetable.Furniture;
-using Spooky.Content.Tiles.Minibiomes.Vegetable.Tree;
+using Spooky.Content.Tiles.Vegetable;
+using Spooky.Content.Tiles.Vegetable.Ambient;
+using Spooky.Content.Tiles.Vegetable.Furniture;
+using Spooky.Content.Tiles.Vegetable.Tree;
 using StructureHelper;
 
 namespace Spooky.Content.Generation

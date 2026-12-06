@@ -11,8 +11,8 @@ using System.Collections.Generic;
 
 using Spooky.Content.Achievements;
 using Spooky.Content.Gores.Misc;
-using Spooky.Content.Items.Minibiomes.Desert;
-using Spooky.Content.NPCs.Minibiomes.Desert.Projectiles;
+using Spooky.Content.Items.Desert;
+using Spooky.Content.NPCs.Desert.Projectiles;
 using Spooky.Content.Tiles.Blooms;
 using Spooky.Content.Tiles.Catacomb;
 using Spooky.Content.Tiles.NoseTemple.Furniture;

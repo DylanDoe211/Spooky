@@ -7,7 +7,7 @@ using System.Linq;
 
 using Spooky.Core;
 using Spooky.Content.Backgrounds.Christmas;
-using Spooky.Content.Tiles.Minibiomes.Christmas;
+using Spooky.Content.Tiles.Christmas;
 
 namespace Spooky.Content.Biomes
 {

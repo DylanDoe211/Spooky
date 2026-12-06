@@ -18,7 +18,7 @@ using Spooky.Content.Items.BossSummon;
 using Spooky.Content.Items.SpookyBiome;
 using Spooky.Content.NPCs.Friendly;
 using Spooky.Content.Tiles.Blooms;
-using Spooky.Content.Tiles.Minibiomes.Christmas.Furniture;
+using Spooky.Content.Tiles.Christmas.Furniture;
 using Spooky.Content.Tiles.SpookyBiome;
 using Spooky.Content.Tiles.SpookyBiome.Ambient;
 using Spooky.Content.Tiles.SpookyBiome.Furniture;

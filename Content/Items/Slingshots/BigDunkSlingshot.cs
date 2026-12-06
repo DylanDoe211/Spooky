@@ -6,7 +6,7 @@ using Terraria.DataStructures;
 using Microsoft.Xna.Framework;
 
 using Spooky.Core;
-using Spooky.Content.Items.Minibiomes.Ocean;
+using Spooky.Content.Items.Ocean;
 using Spooky.Content.Items.Slingshots.Ammo;
 using Spooky.Content.Projectiles.Slingshots;
 

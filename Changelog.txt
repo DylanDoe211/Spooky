@@ -1,8 +1,7 @@
-New Catacomb Layer:
--Hidden beneath big bones arena, defeating him will reward you with more exploration
+New Mausoleum Catacomb Layer:
+-New layer beneath big bones arena, defeating him will reward you with the third key to unlock this layer
 -This new catacomb layer is a lot different (and more difficult) than the other two
--The enemies are strong and obnoxious
--Theres not nearly as much light
+-The enemies are strong and maybe a bit obnoxious
 -Something evil happened down there
 -Theres something cool at the end
 
@@ -11,7 +10,8 @@ Tar Pits Rework:
 
 
 Other New Stuff:
--Added signs in both catacomb boss arena to hint at how to get the summon items to make it more intuitive and not require boss checklist to find out how to make them
+-Added new fishing rooms to the upper and lower catacombs
+-Added signs in both catacomb boss arenas to hint at how to get the summon items for both bosses
 
 
 General Changes:
@@ -19,9 +19,11 @@ General Changes:
 -Moved orange catacombs barrier to be below big bones arena instead of above it
 -Orange barrier key no longer drops from golem, it now drops from big bone
 -Big bone no longer lifts the curse of the catacombs when defeated, there is now another way to do this
+-Increased daffodil's health from 22000 -> 26000, and defense from 25 -> 30
 -Freaky fertilizer now only needs one beetle husk to craft
 -Made the cross accessory sound blast projectile less bright
 -Improved outline visuals for grug the gargoyle when it is attacking
+-Spooky mod critters are now unlocked in the bestiary when you go near them like terraria's critters are
 
 
 Sprite Updates:
@@ -35,5 +37,6 @@ Fixes:
 -Rotted wood platform requiring a workbench to craft back into blocks
 -Giant anglerfish inflicting poisoned instead of bleeding
 -Yuletide heavy workbench being placeable even if there weren't tiles below all of it
--Fixed mangrove trees leaf spawn chance not working correctly with wind speed
+-Fixed mangrove trees chance to spawn leaves when windy not working correctly with wind speed
 -Fixed mangrove trees crashing the game
+-Spooky mod custom helmets drawing the players map head icon wrong when flipped with the gravity potions effect

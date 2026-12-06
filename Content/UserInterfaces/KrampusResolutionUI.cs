@@ -8,7 +8,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using Spooky.Core;
-using Spooky.Content.Items.Minibiomes.Christmas;
+using Spooky.Content.Items.Christmas;
 
 namespace Spooky.Content.UserInterfaces
 {
@@ -28,7 +28,7 @@ namespace Spooky.Content.UserInterfaces
 				spriteBatch.End();
 				spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-                Texture ??= ModContent.Request<Texture2D>("Spooky/Content/Items/Minibiomes/Christmas/KrampusResolution", AssetRequestMode.ImmediateLoad);
+                Texture ??= ModContent.Request<Texture2D>("Spooky/Content/Items/Christmas/KrampusResolution", AssetRequestMode.ImmediateLoad);
 
 				if (Shake)
 				{

@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 using Terraria.GameContent.Bestiary;
 using System.Collections.Generic;
 
-//using Spooky.Content.Items.SpiderCave.Misc;
+using Spooky.Core;
 
 namespace Spooky.Content.NPCs.SpiderCave
 {
@@ -13,8 +13,8 @@ namespace Spooky.Content.NPCs.SpiderCave
 		public override void SetStaticDefaults()
 		{
 			Main.npcFrameCount[NPC.type] = 4;
-			Main.npcCatchable[NPC.type] = true;
             NPCID.Sets.CountsAsCritter[NPC.type] = true;
+            NPCGlobal.BestiaryUnlockBeingNearby[Type] = true;
 		}
 
 		public override void SetDefaults()
@@ -35,6 +35,7 @@ namespace Spooky.Content.NPCs.SpiderCave
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) 
         {
+			bestiaryEntry.UIInfoProvider = new CritterUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type]);
 			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> 
             {
 				new FlavorTextBestiaryInfoElement("Mods.Spooky.Bestiary.Moth1"),
@@ -81,6 +82,7 @@ namespace Spooky.Content.NPCs.SpiderCave
 	{
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) 
         {
+			bestiaryEntry.UIInfoProvider = new CritterUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type]);
 			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> 
             {
 				new FlavorTextBestiaryInfoElement("Mods.Spooky.Bestiary.Moth2"),

@@ -113,9 +113,9 @@ namespace Spooky.Content.NPCs.Boss.Daffodil
 
         public override void SetDefaults()
         {
-            NPC.lifeMax = 22000;
+            NPC.lifeMax = 26000;
             NPC.damage = 50;
-            NPC.defense = 25;
+            NPC.defense = 30;
             NPC.width = 60;
             NPC.height = 56;
             NPC.npcSlots = 12f;

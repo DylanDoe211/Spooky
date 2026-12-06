@@ -2,7 +2,7 @@ using Terraria;
 using Terraria.ModLoader;
 
 using Spooky.Core;
-using Spooky.Content.Projectiles.Minibiomes.Christmas;
+using Spooky.Content.Projectiles.Christmas;
 
 namespace Spooky.Content.Buffs.Minion
 {

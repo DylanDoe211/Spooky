@@ -1,12 +1,12 @@
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 using Terraria.DataStructures;
 using Microsoft.Xna.Framework;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using Spooky.Content.Tiles.Minibiomes.Ocean;
-using Terraria.ModLoader;
+using System.Collections.Generic;
+using Spooky.Content.Tiles.Ocean;
 
 namespace Spooky.Core
 {

@@ -97,7 +97,8 @@ namespace Spooky.Content.Generation
             (ushort)ModContent.TileType<SnailPainting>(),
             (ushort)ModContent.TileType<DropbearPainting>(),
             (ushort)ModContent.TileType<FeltPeoplePainting>(),
-            (ushort)ModContent.TileType<LunacidPainting>()
+            (ushort)ModContent.TileType<LunacidPainting>(),
+            (ushort)ModContent.TileType<BokePainting>()
         };
 
 		private void PlaceCatacomb(GenerationProgress progress, GameConfiguration configuration)
@@ -312,6 +313,12 @@ namespace Spooky.Content.Generation
 
 						StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer1/MoyaiRoom.shstruct", rareRoomOrigin.ToPoint16(), Mod);
                         PlacedMoyaiRoom = true;
+                    }
+
+                    //special fishing room
+                    if (X == XMiddle && Y >= (int)Main.worldSurface + layer1Depth)
+                    {
+                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer1/FishingRoom.shstruct", origin.ToPoint16(), Mod);
                     }
                 }
             }
@@ -646,10 +653,7 @@ namespace Spooky.Content.Generation
                     {
                         int[] RandomYCoord = new int[]
 						{
-							0, 
-                            42, 
-                            42 * 2, 
-                            42 * 3
+							0, 42, 42 * 2, 42 * 3
 						};
 
 						if (Main.maxTilesY >= 1800)
@@ -667,10 +671,10 @@ namespace Spooky.Content.Generation
                         PlacedAvariceRoom = true;
                     }
 
-                    //special biome chest room
+                    //special fishing room
                     if (X == XMiddle && Y >= (int)Main.worldSurface + layer1Depth + layer2Depth - 40)
                     {
-                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer2/BiomeChestRoom.shstruct", origin.ToPoint16(), Mod);
+                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer2/FishingRoom.shstruct", origin.ToPoint16(), Mod);
                     }
                 }
             }
@@ -955,63 +959,83 @@ namespace Spooky.Content.Generation
                     {
                         if (!Left)
                         {
+                            //left side altar room 
                             if (layer3Depth == 70 || layer3Depth == 220)
                             {
-                                if (X == XMiddle - layer3Width)
+                                //place actual altar room in the center
+                                if ((IsSmallWorld && X == XMiddle + layer3Width) || (!IsSmallWorld && X == XMiddle))
                                 {
-                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarRoomLeft.shstruct", origin.ToPoint16(), Mod);
-                                    for (int newX = (int)origin.X; newX <= (int)origin.X + 69; newX++)
-                                    {
-                                        for (int newY = (int)origin.Y; newY <= (int)origin.Y + 69; newY++)
-                                        {
-                                            Tile.SmoothSlope(newX, newY);
-                                        }
-                                    }
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarRoom" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                }
+                                //to the left of the altar room, place special 2-layer room
+                                if ((IsSmallWorld && X == XMiddle) || (!IsSmallWorld && X == XMiddle - 80))
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                }
+                                //two rooms to the left, place special alternating platform room
+                                if (X <= XMiddle - layer3Width)
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom2-1.shstruct", origin.ToPoint16(), Mod);
                                 }
                             }
+                            //right side altar room
                             if (layer3Depth == 145)
                             {
+                                //place actual altar room in the center
+                                if ((IsSmallWorld && X == XMiddle - layer3Width) || (!IsSmallWorld && X == XMiddle))
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarRoom" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                }
+                                //to the right of the altar room, place special 2-layer room
+                                if ((IsSmallWorld && X == XMiddle) || (!IsSmallWorld && X == XMiddle + 80))
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                }
+                                //two rooms to the right, place special alternating platform room
                                 if (X >= XMiddle + layer3Width)
                                 {
-                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarRoomRight.shstruct", origin.ToPoint16(), Mod);
-                                    for (int newX = (int)origin.X; newX <= (int)origin.X + 69; newX++)
-                                    {
-                                        for (int newY = (int)origin.Y; newY <= (int)origin.Y + 69; newY++)
-                                        {
-                                            Tile.SmoothSlope(newX, newY);
-                                        }   
-                                    }
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom2-2.shstruct", origin.ToPoint16(), Mod);
                                 }
                             }
                         }
                         else
                         {
+                            //right side altar room
                             if (layer3Depth == 70 || layer3Depth == 220)
                             {
+                                //place actual altar room in the center
+                                if ((IsSmallWorld && X == XMiddle - layer3Width) || (!IsSmallWorld && X == XMiddle))
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarRoom" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                }
+                                //to the right of the altar room, place special 2-layer room
+                                if ((IsSmallWorld && X == XMiddle) || (!IsSmallWorld && X == XMiddle + 80))
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                }
+                                //two rooms to the right, place special alternating platform room
                                 if (X >= XMiddle + layer3Width)
                                 {
-                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarRoomRight.shstruct", origin.ToPoint16(), Mod);
-                                    for (int newX = (int)origin.X; newX <= (int)origin.X + 69; newX++)
-                                    {
-                                        for (int newY = (int)origin.Y; newY <= (int)origin.Y + 69; newY++)
-                                        {
-                                            Tile.SmoothSlope(newX, newY);
-                                        }   
-                                    }
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom2-2.shstruct", origin.ToPoint16(), Mod);
                                 }
                             }
+                            //left side altar room 
                             if (layer3Depth == 145)
                             {
-                                if (X == XMiddle - layer3Width)
+                                //place actual altar room in the center
+                                if ((IsSmallWorld && X == XMiddle + layer3Width) || (!IsSmallWorld && X == XMiddle))
                                 {
-                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarRoomLeft.shstruct", origin.ToPoint16(), Mod);
-                                    for (int newX = (int)origin.X; newX <= (int)origin.X + 69; newX++)
-                                    {
-                                        for (int newY = (int)origin.Y; newY <= (int)origin.Y + 69; newY++)
-                                        {
-                                            Tile.SmoothSlope(newX, newY);
-                                        }   
-                                    }
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarRoom" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                }
+                                //to the left of the altar room, place special 2-layer room
+                                if ((IsSmallWorld && X == XMiddle) || (!IsSmallWorld && X == XMiddle - 80))
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                }
+                                //two rooms to the left, place special alternating platform room
+                                if (X <= XMiddle - layer3Width)
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom2-1.shstruct", origin.ToPoint16(), Mod);
                                 }
                             }
                         }
@@ -1026,31 +1050,154 @@ namespace Spooky.Content.Generation
             {
                 for (int X = XMiddle - layer3Width; X <= XMiddle + layer3Width; X += 80)
                 {
-                    //actual hallway positions
-                    Vector2 horizontalHallOrigin = new Vector2(X + 34, HallUp ? Y - 26 : Y + 22);
-                    Vector2 secretHallOrigin = new Vector2(X + 34, Y + 22);
-                    Vector2 verticalHallOrigin = new Vector2(X - 6, Y + 32);
-
-                    if (X < XMiddle + layer3Width)
+                    if (Y < layer3Start + layer3Depth - 20)
                     {
-                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOrigin.ToPoint16(), Mod);
-                        HallUp = !HallUp;
+                        //actual hallway positions
+                        Vector2 horizontalHallOrigin = new Vector2(X + 34, HallUp ? Y - 26 : Y + 22);
+                        Vector2 verticalHallOrigin = new Vector2(X - 6, Y + 32);
+
+                        if (X < XMiddle + layer3Width)
+                        {
+                            StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOrigin.ToPoint16(), Mod);
+                            HallUp = !HallUp;
+                        }
+
+                        bool TunnelY1 = Y == layer3Start;
+                        bool TunnelY2 = Y == layer3Start + 70 && layer3Depth >= 145;
+                        bool TunnelY3 = Y == layer3Start + 140 && layer3Depth >= 220;
+
+                        if ((TunnelY1 || TunnelY3) && ((Left && X <= XMiddle - layer3Width) || (!Left && X >= XMiddle + layer3Width)))
+                        {
+                            StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/VerticalHall.shstruct", verticalHallOrigin.ToPoint16(), Mod);
+                        }
+                        if (TunnelY2 && ((!Left && X <= XMiddle - layer3Width) || (Left && X >= XMiddle + layer3Width)))
+                        {
+                            StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/VerticalHall.shstruct", verticalHallOrigin.ToPoint16(), Mod);
+                        }
                     }
-
-                    bool TunnelY1 = Y == layer3Start;
-                    bool TunnelY2 = Y == layer3Start + 70 && layer3Depth >= 145;
-                    bool TunnelY3 = Y == layer3Start + 140 && layer3Depth >= 220;
-
-                    if ((TunnelY1 || TunnelY3) && ((Left && X <= XMiddle - layer3Width) || (!Left && X >= XMiddle + layer3Width)))
+                    else 
                     {
-                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/VerticalHall.shstruct", verticalHallOrigin.ToPoint16(), Mod);
-                    }
-                    if (TunnelY2 && ((!Left && X <= XMiddle - layer3Width) || (Left && X >= XMiddle + layer3Width)))
-                    {
-                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/VerticalHall.shstruct", verticalHallOrigin.ToPoint16(), Mod);
+                        Vector2 horizontalHallOriginUp = new Vector2(X + 34, Y - 26);
+                        Vector2 horizontalHallOriginDown = new Vector2(X + 34, Y + 22);
+
+                        if (!Left)
+                        {
+                            //left side altar room 
+                            if (layer3Depth == 70 || layer3Depth == 220)
+                            {
+                                if (!IsSmallWorld)
+                                {
+                                    //to the right of the altar room, place an upper hall
+                                    if (X == XMiddle)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                    }
+                                    //two rooms to the right of the altar room, place a lower hall
+                                    else if (X == XMiddle + 80)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                    }
+                                    else if (X < XMiddle)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                    }
+                                }
+                                else
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                }
+                            }
+                            //right side altar room
+                            if (layer3Depth == 145)
+                            {
+                                if (!IsSmallWorld)
+                                {   
+                                    //to the left of the altar room, place an upper hall
+                                    if (X == XMiddle - 80)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                    }
+                                    //two rooms to the right of the altar room, place a lower hall
+                                    else if (X == XMiddle - layer3Width)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                    }
+                                    else if (X < XMiddle + layer3Width)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                    }
+                                }
+                                else
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            //right side altar room
+                            if (layer3Depth == 70 || layer3Depth == 220)
+                            {
+                                if (!IsSmallWorld)
+                                {   
+                                    //to the left of the altar room, place an upper hall
+                                    if (X == XMiddle - 80)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                    }
+                                    //two rooms to the right of the altar room, place a lower hall
+                                    else if (X == XMiddle - layer3Width)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                    }
+                                    else if (X < XMiddle + layer3Width)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                    }
+                                }
+                                else
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                }
+                            }
+                            //left side altar room 
+                            if (layer3Depth == 145)
+                            {
+                                if (!IsSmallWorld)
+                                {
+                                    //to the right of the altar room, place an upper hall
+                                    if (X == XMiddle)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                    }
+                                    //two rooms to the right of the altar room, place a lower hall
+                                    else if (X == XMiddle + 80)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                    }
+                                    else if (X < XMiddle)
+                                    {
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                        StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                    }
+                                }
+                                else
+                                {
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginUp.ToPoint16(), Mod);
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/HorizontalHall.shstruct", horizontalHallOriginDown.ToPoint16(), Mod);
+                                }
+                            }
+                        }
                     }
                 }
             }
+
 
             float dirtNoiseScaleX = 65;
 			float dirtNoiseScaleY = 30;
@@ -1316,6 +1463,13 @@ namespace Spooky.Content.Generation
 						int[] ValidTiles = { ModContent.TileType<CatacombBrick2Grass>(), ModContent.TileType<CatacombBrick2GrassArena>() };
 						SpookyWorldMethods.PlaceVines(X, Y, ModContent.TileType<CatacombVines>(), ValidTiles);
 					}
+
+                    //biome chests need to be locked
+                    if (tile.TileType == ModContent.TileType<CemeteryBiomeChest>() || tile.TileType == ModContent.TileType<SpiderCaveChest>() ||
+                    tile.TileType == ModContent.TileType<SpookyBiomeChest>() || tile.TileType == ModContent.TileType<SpookyHellChest>())
+                    {
+                        tile.TileFrameX += 36;
+                    }
                 }
             }
 
@@ -1594,7 +1748,7 @@ namespace Spooky.Content.Generation
                         int[] ValidTiles = { ModContent.TileType<CatacombBrick1>(), ModContent.TileType<CatacombFlooring>() };
 
                         SpookyWorldMethods.PlaceOval(X, Y, ModContent.TileType<CatacombBrick1Grass>(), ModContent.WallType<CatacombGrassWall1>(),
-                        WorldGen.genRand.Next(5, 9), WorldGen.genRand.Next(5, 9), 1f, true, false, true, ValidTiles);
+                        WorldGen.genRand.Next(5, 9), WorldGen.genRand.Next(5, 9), 1f, true, false, true, ValidTiles, false, false);
                     }
                 }
             }
@@ -1932,7 +2086,7 @@ namespace Spooky.Content.Generation
                         int[] ValidTiles = { ModContent.TileType<CatacombBrick2>(), ModContent.TileType<GildedBrick>() };
 
                         SpookyWorldMethods.PlaceOval(X, Y, ModContent.TileType<CatacombBrick2Grass>(), ModContent.WallType<CatacombGrassWall2>(),
-                        WorldGen.genRand.Next(7, 13), WorldGen.genRand.Next(7, 13), 1f, true, false, true, ValidTiles);
+                        WorldGen.genRand.Next(7, 13), WorldGen.genRand.Next(7, 13), 1f, true, false, true, ValidTiles, false, false);
                     }
                 }
             }
@@ -2250,13 +2404,6 @@ namespace Spooky.Content.Generation
 						SpookyWorldMethods.PlaceVines(X, Y, ModContent.TileType<CatacombVines>(), ValidTiles);
 					}
 
-                    //biome chests need to be locked
-                    if (tile.TileType == ModContent.TileType<CemeteryBiomeChest>() || tile.TileType == ModContent.TileType<SpiderCaveChest>() ||
-                    tile.TileType == ModContent.TileType<SpookyBiomeChest>() || tile.TileType == ModContent.TileType<SpookyHellChest>())
-                    {
-                        tile.TileFrameX += 36;
-                    }
-
                     //barrels
                     if (tile.TileType == ModContent.TileType<GildedBrick>())
                     {
@@ -2540,6 +2687,30 @@ namespace Spooky.Content.Generation
 					    {
                             TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<LowerCatacombPots>(), true, Main.rand.Next(0, 3));
                         }
+                    }
+                }
+            }
+
+            //kill tiles that are in water
+            for (int X = XMiddle - layer1Width - 40; X <= XMiddle + layer1Width + 40; X++)
+            {
+				for (int Y = (int)Main.worldSurface - 32; Y <= DaffodilArenaY - 30; Y++)
+                {
+                    Tile tile = Main.tile[X, Y];
+                    if (tile.LiquidAmount > 0)
+                    {
+                        WorldGen.KillTile(X, Y);
+                    }
+                }
+            }
+            for (int X = XMiddle - layer2Width - 60; X <= XMiddle + layer2Width + 60; X++)
+            {
+				for (int Y = layer2Start - 45; Y <= (int)Main.worldSurface + layer1Depth + layer2Depth + 2; Y++)
+                {
+                    Tile tile = Main.tile[X, Y];
+                    if (tile.LiquidAmount > 0)
+                    {
+                        WorldGen.KillTile(X, Y);
                     }
                 }
             }

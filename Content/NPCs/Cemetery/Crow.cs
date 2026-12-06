@@ -25,8 +25,7 @@ namespace Spooky.Content.NPCs.Cemetery
 		{
 			Main.npcFrameCount[NPC.type] = 9;
             NPCID.Sets.CountsAsCritter[NPC.type] = true;
-			NPCID.Sets.TakesDamageFromHostilesWithoutBeingFriendly[NPC.type] = true;
-            NPCID.Sets.CantTakeLunchMoney[Type] = true;
+			NPCGlobal.BestiaryUnlockBeingNearby[Type] = true;
 
             NPCID.Sets.NPCBestiaryDrawOffset[NPC.type] = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
@@ -74,6 +73,7 @@ namespace Spooky.Content.NPCs.Cemetery
 
 		public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) 
         {
+			bestiaryEntry.UIInfoProvider = new CritterUICollectionInfoProvider(ContentSamples.NpcBestiaryCreditIdsByNpcNetIds[Type]);
 			bestiaryEntry.Info.AddRange(new List<IBestiaryInfoElement> 
             {
 				new FlavorTextBestiaryInfoElement("Mods.Spooky.Bestiary.Crow"),

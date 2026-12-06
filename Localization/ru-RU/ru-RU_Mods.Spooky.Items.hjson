@@ -6283,6 +6283,11 @@ LunacidPaintingItem: {
 	// Tooltip: "'Tortilla'"
 }
 
+BokePaintingItem: {
+	// DisplayName: A Large Boke
+	// Tooltip: "'Tortilla'"
+}
+
 CemeteryPylonItem: {
 	DisplayName: Пилон болотистого могильника
 	Tooltip:

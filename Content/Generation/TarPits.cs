@@ -12,9 +12,9 @@ using System.Collections.Generic;
 
 using Spooky.Core;
 using Spooky.Content.Tiles.Catacomb;
-using Spooky.Content.Tiles.Minibiomes.Desert;
-using Spooky.Content.Tiles.Minibiomes.Desert.Ambient;
-using Spooky.Content.Tiles.Minibiomes.Desert.Furniture;
+using Spooky.Content.Tiles.Desert;
+using Spooky.Content.Tiles.Desert.Ambient;
+using Spooky.Content.Tiles.Desert.Furniture;
 using Spooky.Content.Tiles.SpookyBiome;
 using Spooky.Content.Tiles.SpookyBiome.Furniture;
 

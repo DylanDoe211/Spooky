@@ -2,7 +2,7 @@
 using System;
 
 using Spooky.Content.Tiles.Cemetery;
-using Spooky.Content.Tiles.Minibiomes.Vegetable;
+using Spooky.Content.Tiles.Vegetable;
 using Spooky.Content.Tiles.SpiderCave;
 using Spooky.Content.Tiles.SpookyBiome;
 using Spooky.Content.Tiles.SpookyHell;

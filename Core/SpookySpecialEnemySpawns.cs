@@ -16,7 +16,7 @@ using Spooky.Content.NPCs.Boss.Orroboro;
 using Spooky.Content.NPCs.Cemetery.Projectiles;
 using Spooky.Content.NPCs.EggEvent;
 using Spooky.Content.NPCs.Friendly;
-using Spooky.Content.NPCs.Minibiomes.Ocean;
+using Spooky.Content.NPCs.Ocean;
 using Spooky.Content.NPCs.NoseCult;
 using Spooky.Content.NPCs.PandoraBox;
 using Spooky.Content.NPCs.Shipyard.Projectiles;

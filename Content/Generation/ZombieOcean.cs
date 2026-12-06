@@ -11,11 +11,11 @@ using System.Linq;
 using System.Collections.Generic;
 
 using Spooky.Core;
-using Spooky.Content.Items.Minibiomes.Ocean;
-using Spooky.Content.Tiles.Minibiomes.Ocean;
-using Spooky.Content.Tiles.Minibiomes.Ocean.Ambient;
-using Spooky.Content.Tiles.Minibiomes.Ocean.Furniture;
-using Spooky.Content.Tiles.Minibiomes.Ocean.Tree;
+using Spooky.Content.Items.Ocean;
+using Spooky.Content.Tiles.Ocean;
+using Spooky.Content.Tiles.Ocean.Ambient;
+using Spooky.Content.Tiles.Ocean.Furniture;
+using Spooky.Content.Tiles.Ocean.Tree;
 
 namespace Spooky.Content.Generation
 {
@@ -717,7 +717,7 @@ namespace Spooky.Content.Generation
 
 						if (Main.tile[i, j].TileType == ModContent.TileType<OceanSand>() && !tileAbove.HasTile)
 						{
-							if (WorldGen.genRand.NextBool(4))
+							if (WorldGen.genRand.NextBool(3))
 							{
 								ushort[] Corals = new ushort[] { (ushort)ModContent.TileType<CoralGreen1>(), (ushort)ModContent.TileType<CoralGreen2>(), (ushort)ModContent.TileType<CoralGreen3>(),
 								(ushort)ModContent.TileType<CoralPurple1>(), (ushort)ModContent.TileType<CoralPurple2>(), (ushort)ModContent.TileType<CoralPurple3>(),

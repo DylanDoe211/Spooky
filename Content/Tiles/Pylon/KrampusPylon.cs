@@ -14,7 +14,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
 
 using Spooky.Content.Biomes;
-using Spooky.Content.Tiles.Minibiomes.Christmas;
+using Spooky.Content.Tiles.Christmas;
 
 namespace Spooky.Content.Tiles.Pylon
 {

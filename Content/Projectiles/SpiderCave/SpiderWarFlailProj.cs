@@ -8,7 +8,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 
 using Spooky.Core;
-using Spooky.Content.Projectiles.Minibiomes.Ocean;
+using Spooky.Content.Projectiles.Ocean;
 
 namespace Spooky.Content.Projectiles.SpiderCave
 {

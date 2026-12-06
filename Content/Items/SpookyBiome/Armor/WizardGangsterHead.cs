@@ -38,8 +38,9 @@ namespace Spooky.Content.Items.SpookyBiome.Armor
 			Vector2 origin = TextureRectangle.Size() / 2f;
 
 			Player player = drawInfo.drawPlayer;
-			float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * player.gravDir;
-			Vector2 offset = new Vector2(1 * player.direction, (player.gravDir == -1 ? 11 : 0) + yOffset);
+			int flip = drawInfo.playerEffect >= SpriteEffects.FlipVertically ? -1 : 1;
+			float yOffset = Main.OffsetsPlayerHeadgear[player.bodyFrame.Y / player.bodyFrame.Height].Y * flip;
+			Vector2 offset = new Vector2(1 * player.direction, (flip == -1 ? 11 : 0) + yOffset);
 			drawInfo.DrawDataCache.Add(drawData with { texture = HeadTexture.Value, position = drawData.position + offset, sourceRect = TextureRectangle, origin = origin });
 			drawInfo.DrawDataCache.Add(drawData with { texture = GlowTexture.Value, color = Color.White, position = drawData.position + offset, sourceRect = TextureRectangle, origin = origin });
 

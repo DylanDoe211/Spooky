@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework;
 
 using Spooky.Core;
 using Spooky.Content.Backgrounds.ZombieOcean;
-using Spooky.Content.NPCs.Minibiomes.Ocean;
+using Spooky.Content.NPCs.Ocean;
 using Spooky.Content.Tiles.Water;
 
 namespace Spooky.Content.Biomes

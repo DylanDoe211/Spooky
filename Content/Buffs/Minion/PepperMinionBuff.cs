@@ -2,7 +2,7 @@ using Terraria;
 using Terraria.ModLoader;
 
 using Spooky.Core;
-using Spooky.Content.Projectiles.Minibiomes.Vegetable;
+using Spooky.Content.Projectiles.Vegetable;
 
 namespace Spooky.Content.Buffs.Minion
 {

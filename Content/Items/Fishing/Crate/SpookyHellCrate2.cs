@@ -22,7 +22,7 @@ namespace Spooky.Content.Items.Fishing.Crate
 			Item.DefaultToPlaceableTile(ModContent.TileType<SpookyHellCrate2Tile>());
             Item.width = 34;
 			Item.height = 34;
-			Item.rare = ItemRarityID.Green;  
+			Item.rare = ItemRarityID.Green;
 			Item.value = Item.buyPrice(gold: 1);
 		}
 
