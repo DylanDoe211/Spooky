@@ -2811,7 +2811,7 @@ PirateBlunderbuss: {
 	/* Tooltip:
 		'''
 		Fires out a massive spread of bullets with a short range
-		Converts all ammo into ghostly bolts that pierce enemies
+		Converts all ammo into ghostly bolts
 		''' */
 }
 
@@ -4924,13 +4924,23 @@ UpperCatacombWorkBenchItem: {
 	Tooltip: ""
 }
 
+BookshelfItem: {
+	// DisplayName: Tomb Bookshelf
+	// Tooltip: ""
+}
+
 CadaverCatacombItem: {
 	// DisplayName: Cadaver Catacomb
 	// Tooltip: ""
 }
 
-BookshelfItem: {
-	// DisplayName: Tomb Bookshelf
+CatacombBrickPlatform3Item: {
+	// DisplayName: Mausoleum Brick Platform
+	// Tooltip: ""
+}
+
+CatacombTorch3Item: {
+	// DisplayName: Mausoleum Torch
 	// Tooltip: ""
 }
 
@@ -5036,11 +5046,6 @@ CatacombBrickWall3UnsafeItem: {
 
 CatacombSlabItem: {
 	// DisplayName: Mausoleum Slab
-	// Tooltip: ""
-}
-
-CatacombBrickPlatform3Item: {
-	// DisplayName: Mausoleum Brick Platform
 	// Tooltip: ""
 }
 
@@ -6285,6 +6290,16 @@ LunacidPaintingItem: {
 
 BokePaintingItem: {
 	// DisplayName: A Large Boke
+	// Tooltip: "'Tortilla'"
+}
+
+FamilyHorsePaintingItem: {
+	// DisplayName: The Kelpie Is Here
+	// Tooltip: "'Tortilla'"
+}
+
+MonomoonPaintingItem: {
+	// DisplayName: Monomoon
 	// Tooltip: "'Tortilla'"
 }
 

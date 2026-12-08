@@ -37,6 +37,11 @@ namespace Spooky.Content.Tiles.Catacomb.Furniture
             DustType = DustID.Stone;
 		}
 
+		public override void NumDust(int i, int j, bool fail, ref int num) 
+        {
+            num = fail ? 1 : 3;
+        }
+
 		public override IEnumerable<Item> GetItemDrops(int i, int j)
 		{
 			if (Main.rand.NextBool(35))

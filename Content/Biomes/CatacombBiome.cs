@@ -26,7 +26,7 @@ namespace Spooky.Content.Biomes
        
         public override SceneEffectPriority Priority => SceneEffectPriority.Environment;
 
-        public override ModWaterStyle WaterStyle => ModContent.GetInstance<SpookyWaterStyle>();
+        public override ModWaterStyle WaterStyle => ModContent.GetInstance<CatacombWaterStyle>();
 
         public override int BiomeTorchItemType => ModContent.ItemType<CatacombTorch1Item>();
 
@@ -96,7 +96,7 @@ namespace Spooky.Content.Biomes
     {
         public override int Music => MusicLoader.GetMusicSlot(Mod, "Content/Sounds/Music/CatacombDeeper");
 
-        public override int BiomeTorchItemType => ModContent.ItemType<CatacombTorch2Item>();
+        public override int BiomeTorchItemType => ModContent.ItemType<CatacombTorch3Item>();
 
         public override string BestiaryIcon => "Spooky/Content/Biomes/CatacombBiome2Icon";
 

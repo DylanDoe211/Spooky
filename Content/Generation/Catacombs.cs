@@ -98,7 +98,9 @@ namespace Spooky.Content.Generation
             (ushort)ModContent.TileType<DropbearPainting>(),
             (ushort)ModContent.TileType<FeltPeoplePainting>(),
             (ushort)ModContent.TileType<LunacidPainting>(),
-            (ushort)ModContent.TileType<BokePainting>()
+            (ushort)ModContent.TileType<BokePainting>(),
+            (ushort)ModContent.TileType<MonomoonPainting>(),
+            (ushort)ModContent.TileType<FamilyHorsePainting>()
         };
 
 		private void PlaceCatacomb(GenerationProgress progress, GameConfiguration configuration)
@@ -165,13 +167,13 @@ namespace Spooky.Content.Generation
 					tile.ClearEverything();
 
 					//place the first layer bricks around the top half of the arena
-					if (Y <= DaffodilArenaY)
+					if (Y <= DaffodilArenaY + 10)
                     {
 						tile.HasTile = true;
 						tile.TileType = (ushort)ModContent.TileType<CatacombBrick1>();
 						tile.WallType = (ushort)ModContent.WallType<CatacombBrickWall1>();
 					}
-                    else if (Y > DaffodilArenaY && Y <= DaffodilArenaY + 10)
+                    else
                     {
                         if (WorldGen.genRand.NextBool())
                         {
@@ -186,13 +188,6 @@ namespace Spooky.Content.Generation
 							tile.WallType = (ushort)ModContent.WallType<CatacombBrickWall1>();
 						}
                     }
-                    //on the bottom half, place the second layer bricks
-                    else
-                    {
-						tile.HasTile = true;
-						tile.TileType = (ushort)ModContent.TileType<CatacombBrick2>();
-						tile.WallType = (ushort)ModContent.WallType<CatacombBrickWall2>();
-					}
                 }
             }
 
@@ -453,7 +448,7 @@ namespace Spooky.Content.Generation
 
             //place box around where the big bone arena will generate
             //this is done before generating the layer two rooms so it doesnt destroy them
-            int BigBoneArenaY = (int)Main.worldSurface + layer1Depth + layer2Depth + 50;
+            int BigBoneArenaY = (int)Main.worldSurface + layer1Depth + layer2Depth + 45;
 
             int layer3DummyWidth = Main.maxTilesX >= 6400 ? 220 : 140;
 
@@ -465,7 +460,7 @@ namespace Spooky.Content.Generation
 
 					tile.ClearEverything();
 
-                    if (Y >= BigBoneArenaY + 40 && Y <= BigBoneArenaY + 50)
+                    if (Y >= BigBoneArenaY + 45 && Y <= BigBoneArenaY + 55)
                     {
                         if (WorldGen.genRand.NextBool(3))
                         {
@@ -480,7 +475,7 @@ namespace Spooky.Content.Generation
                             tile.WallType = (ushort)ModContent.WallType<CatacombBrickWall2>();
                         }
                     }
-                    else if (Y > BigBoneArenaY + 50)
+                    else if (Y > BigBoneArenaY + 55)
                     {
                         tile.HasTile = true;
                         tile.TileType = (ushort)ModContent.TileType<CatacombBrick3>();
@@ -789,12 +784,12 @@ namespace Spooky.Content.Generation
             //220 = large worlds (4 rooms tall), 145 = medium worlds (3 rooms tall), 70 = small worlds (2 rooms tall)
             int layer3Depth = Main.maxTilesY >= 2400 ? 220 : (Main.maxTilesY >= 1800 ? 145 : 70);
 
-            int layer3Start = BigBoneArenaY + 90;
+            int layer3Start = BigBoneArenaY + 93;
 
             //define the top left and bottom right for modcall purposes
             //Flags.CatacombDeepTopLeft = new Vector2(XMiddle - layer2Width - 60, layer2Start - 45);
             //Flags.CatacombDeepBottomRight = new Vector2(XMiddle + layer2Width + 60, (int)Main.worldSurface + layer1Depth + layer2Depth + 30);
-
+        
             //first, place giant square where the layer will be
             for (int X = XMiddle - layer3Width - 60; X <= XMiddle + layer3Width + 60; X++)
             {
@@ -917,34 +912,40 @@ namespace Spooky.Content.Generation
 
                                     if (CanPlaceFurniture(furnitureX, furnitureY, 5, CheckWood: true))
                                     {
-                                        switch (WorldGen.genRand.Next(5))
+                                        switch (WorldGen.genRand.Next(3))
                                         {
                                             case 0:
                                             {
-                                                TileGlobal.PlaceObject(furnitureX, furnitureY - 1, ModContent.TileType<OldWoodLamp>());
+                                                TileGlobal.PlaceObject(furnitureX - 2, furnitureY - 1, ModContent.TileType<OldWoodChair>(), direction: 1);
+                                                TileGlobal.PlaceObject(furnitureX, furnitureY - 1, ModContent.TileType<OldWoodTable>());
+                                                TileGlobal.PlaceObject(furnitureX, furnitureY - 3, ModContent.TileType<OldWoodCandle>());
+                                                TileGlobal.PlaceObject(furnitureX + 2, furnitureY - 1, ModContent.TileType<OldWoodChair>(), direction: -1);
                                                 break;
                                             }
                                             case 1:
                                             {
-                                                TileGlobal.PlaceObject(furnitureX, furnitureY - 1, ModContent.TileType<OldWoodChair>(), true, WorldGen.genRand.Next(2));
+                                                WorldGen.PlaceChest(furnitureX, furnitureY - 1, (ushort)ModContent.TileType<OldWoodDresser>());
                                                 break;
                                             }
                                             case 2:
                                             {
-                                                TileGlobal.PlaceObject(furnitureX, furnitureY - 1, (ushort)ModContent.TileType<OldWoodSofa>());
-                                                break;
-                                            }
-                                            case 3:
-                                            {
-                                                TileGlobal.PlaceObject(furnitureX, furnitureY - 1, (ushort)ModContent.TileType<OldWoodWorkBench>());
-                                                break;
-                                            }
-                                            case 4:
-                                            {
-                                                TileGlobal.PlaceObject(furnitureX, furnitureY - 1, (ushort)ModContent.TileType<OldWoodClock>());
+                                                TileGlobal.PlaceObject(furnitureX - 4, furnitureY - 1, (ushort)ModContent.TileType<OldWoodBookcase>());
+                                                TileGlobal.PlaceObject(furnitureX, furnitureY - 1, (ushort)ModContent.TileType<OldWoodBookcase>());
+                                                TileGlobal.PlaceObject(furnitureX + 4, furnitureY - 1, (ushort)ModContent.TileType<OldWoodBookcase>());
                                                 break;
                                             }
                                         }
+                                    }
+
+                                    //lanterns
+                                    if (WorldGen.genRand.NextBool(25))
+                                    {
+                                        TileGlobal.PlaceObject(furnitureX, furnitureY + 1, ModContent.TileType<OldWoodLantern>());
+                                    }
+                                    //chandeliers
+                                    if (WorldGen.genRand.NextBool(40))
+                                    {
+                                        TileGlobal.PlaceObject(furnitureX, furnitureY + 1, ModContent.TileType<OldWoodChandelier>());
                                     }
                                 }
                             }
@@ -970,7 +971,7 @@ namespace Spooky.Content.Generation
                                 //to the left of the altar room, place special 2-layer room
                                 if ((IsSmallWorld && X == XMiddle) || (!IsSmallWorld && X == XMiddle - 80))
                                 {
-                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 5) + ".shstruct", origin.ToPoint16(), Mod);
                                 }
                                 //two rooms to the left, place special alternating platform room
                                 if (X <= XMiddle - layer3Width)
@@ -989,7 +990,7 @@ namespace Spooky.Content.Generation
                                 //to the right of the altar room, place special 2-layer room
                                 if ((IsSmallWorld && X == XMiddle) || (!IsSmallWorld && X == XMiddle + 80))
                                 {
-                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 5) + ".shstruct", origin.ToPoint16(), Mod);
                                 }
                                 //two rooms to the right, place special alternating platform room
                                 if (X >= XMiddle + layer3Width)
@@ -1011,7 +1012,7 @@ namespace Spooky.Content.Generation
                                 //to the right of the altar room, place special 2-layer room
                                 if ((IsSmallWorld && X == XMiddle) || (!IsSmallWorld && X == XMiddle + 80))
                                 {
-                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 5) + ".shstruct", origin.ToPoint16(), Mod);
                                 }
                                 //two rooms to the right, place special alternating platform room
                                 if (X >= XMiddle + layer3Width)
@@ -1030,7 +1031,7 @@ namespace Spooky.Content.Generation
                                 //to the left of the altar room, place special 2-layer room
                                 if ((IsSmallWorld && X == XMiddle) || (!IsSmallWorld && X == XMiddle - 80))
                                 {
-                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 3) + ".shstruct", origin.ToPoint16(), Mod);
+                                    StructureHelper.API.Generator.GenerateStructure("Content/Structures/CatacombLayer3/AltarPathRoom1-" + WorldGen.genRand.Next(1, 5) + ".shstruct", origin.ToPoint16(), Mod);
                                 }
                                 //two rooms to the left, place special alternating platform room
                                 if (X <= XMiddle - layer3Width)
@@ -1762,9 +1763,76 @@ namespace Spooky.Content.Generation
 					Tile tileAbove = Main.tile[X, Y - 1];
 					Tile tileBelow = Main.tile[X, Y + 1];
 
+                    //place rows of caskets and tombs
+                    if (WorldGen.genRand.NextBool(3) && CanPlaceFurniture(X, Y, 9))
+                    {
+                        switch (WorldGen.genRand.Next(4))
+                        {
+                            //row of caskets
+                            case 0:
+                            {
+                                List<int> TombDecorations = new() { ModContent.TileType<Casket1>(), ModContent.TileType<Casket2>(), ModContent.TileType<Casket3>(), ModContent.TileType<Casket4>() };
+                                TileGlobal.PlaceObject(X, Y - 1, WorldGen.genRand.Next(TombDecorations));
+
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X - 3, Y - 1, WorldGen.genRand.Next(TombDecorations));
+                                }
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X + 3, Y - 1, WorldGen.genRand.Next(TombDecorations));
+                                }
+
+                                break;
+                            }
+                            //row of tombstones
+                            case 1:
+                            {
+                                TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
+
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X - 3, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
+                                }
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X + 3, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
+                                }
+
+                                break;
+                            }
+                            //row of giant coffins
+                            case 2:
+                            {
+                                TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
+
+                                if (WorldGen.genRand.NextBool(3))
+                                {
+                                    TileGlobal.PlaceObject(X - 3, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
+                                }
+                                if (WorldGen.genRand.NextBool(3))
+                                {
+                                    TileGlobal.PlaceObject(X + 3, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
+                                }
+
+                                break;
+                            }
+                            //row of large burial caskets
+                            case 3:
+                            {
+                                List<int> TombDecorations = new() { ModContent.TileType<BurialCasket1>(), ModContent.TileType<BurialCasket2>() };
+
+                                TileGlobal.PlaceObject(X - 2, Y - 1, WorldGen.genRand.Next(TombDecorations), true, WorldGen.genRand.Next(2));
+                                TileGlobal.PlaceObject(X + 2, Y - 1, WorldGen.genRand.Next(TombDecorations), true, WorldGen.genRand.Next(2));
+
+                                break;
+                            }
+                        }
+                    }
+
                     if (WorldGen.genRand.NextBool() && CanPlaceFurniture(X, Y, 10))
                     {
-                        switch (WorldGen.genRand.Next(7))
+                        switch (WorldGen.genRand.Next(8))
                         {
                             //two tables with chairs and sometimes candles/candelabras on the tables
                             case 0:
@@ -1908,6 +1976,25 @@ namespace Spooky.Content.Generation
                                 }
                                 break;
                             }
+                            //row of flower pots
+                            case 7:
+                            {
+                                List<int> PottedPlants = new() { ModContent.TileType<PottedPlant1>(), ModContent.TileType<PottedPlant2>(), 
+                                ModContent.TileType<PottedPlant3>(), ModContent.TileType<PottedPlant4>() };
+
+                                TileGlobal.PlaceObject(X, Y - 1, WorldGen.genRand.Next(PottedPlants));
+
+                                if (WorldGen.genRand.NextBool(3))
+                                {
+                                    TileGlobal.PlaceObject(X - 3, Y - 1, WorldGen.genRand.Next(PottedPlants));
+                                }
+                                if (WorldGen.genRand.NextBool(3))
+                                {
+                                    TileGlobal.PlaceObject(X + 3, Y - 1, WorldGen.genRand.Next(PottedPlants));
+                                }
+
+                                break;
+                            }
                         }
                     }
 
@@ -1944,96 +2031,6 @@ namespace Spooky.Content.Generation
                     if (WorldGen.genRand.NextBool(45) && CanPlaceChest(X, Y))
                     {
                         WorldGen.PlaceChest(X, Y - 1, (ushort)ModContent.TileType<UpperCatacombChest>(), style: 1);
-                    }
-
-                    //place rows of caskets, tombs, and decorative flower pots
-                    if (WorldGen.genRand.NextBool() && CanPlaceFurniture(X, Y, 9))
-                    {
-                        switch (WorldGen.genRand.Next(5))
-                        {
-                            //row of caskets
-                            case 0:
-                            {
-                                List<int> TombDecorations = new() { ModContent.TileType<Casket1>(), ModContent.TileType<Casket2>(), ModContent.TileType<Casket3>(), ModContent.TileType<Casket4>() };
-                                TileGlobal.PlaceObject(X, Y - 1, WorldGen.genRand.Next(TombDecorations));
-
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X - 3, Y - 1, WorldGen.genRand.Next(TombDecorations));
-                                }
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X + 3, Y - 1, WorldGen.genRand.Next(TombDecorations));
-                                }
-
-                                break;
-                            }
-
-                            //row of tombstones
-                            case 1:
-                            {
-                                TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
-
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X - 3, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
-                                }
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X + 3, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
-                                }
-
-                                break;
-                            }
-
-                            //row of giant coffins
-                            case 2:
-                            {
-                                TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
-
-                                if (WorldGen.genRand.NextBool(3))
-                                {
-                                    TileGlobal.PlaceObject(X - 3, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
-                                }
-                                if (WorldGen.genRand.NextBool(3))
-                                {
-                                    TileGlobal.PlaceObject(X + 3, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
-                                }
-
-                                break;
-                            }
-
-                            //row of large burial caskets
-                            case 3:
-                            {
-                                List<int> TombDecorations = new() { ModContent.TileType<BurialCasket1>(), ModContent.TileType<BurialCasket2>() };
-
-                                TileGlobal.PlaceObject(X - 2, Y - 1, WorldGen.genRand.Next(TombDecorations), true, WorldGen.genRand.Next(2));
-                                TileGlobal.PlaceObject(X + 2, Y - 1, WorldGen.genRand.Next(TombDecorations), true, WorldGen.genRand.Next(2));
-
-                                break;
-                            }
-
-                            //row of flower pots
-                            case 4:
-                            {
-                                List<int> PottedPlants = new() { ModContent.TileType<PottedPlant1>(), ModContent.TileType<PottedPlant2>(), 
-                                ModContent.TileType<PottedPlant3>(), ModContent.TileType<PottedPlant4>() };
-
-                                TileGlobal.PlaceObject(X, Y - 1, WorldGen.genRand.Next(PottedPlants));
-
-                                if (WorldGen.genRand.NextBool(3))
-                                {
-                                    TileGlobal.PlaceObject(X - 3, Y - 1, WorldGen.genRand.Next(PottedPlants));
-                                }
-                                if (WorldGen.genRand.NextBool(3))
-                                {
-                                    TileGlobal.PlaceObject(X + 3, Y - 1, WorldGen.genRand.Next(PottedPlants));
-                                }
-
-                                break;
-                            }
-                        }
                     }
 
                     //catacomb vines and weeds
@@ -2100,9 +2097,76 @@ namespace Spooky.Content.Generation
 					Tile tileAbove = Main.tile[X, Y - 1];
 					Tile tileBelow = Main.tile[X, Y + 1];
 
+                    //place rows of caskets and tombs
+                    if (WorldGen.genRand.NextBool(3) && CanPlaceFurniture(X, Y, 9))
+                    {
+                        switch (WorldGen.genRand.Next(4))
+                        {
+                            //row of caskets
+                            case 0:
+                            {
+                                List<int> TombDecorations = new() { ModContent.TileType<Casket1>(), ModContent.TileType<Casket2>(), ModContent.TileType<Casket3>(), ModContent.TileType<Casket4>() };
+                                TileGlobal.PlaceObject(X, Y - 1, WorldGen.genRand.Next(TombDecorations));
+
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X - 3, Y - 1, WorldGen.genRand.Next(TombDecorations));
+                                }
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X + 3, Y - 1, WorldGen.genRand.Next(TombDecorations));
+                                }
+
+                                break;
+                            }
+                            //row of tombstones
+                            case 1:
+                            {
+                                TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
+
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X - 3, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
+                                }
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X + 3, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
+                                }
+
+                                break;
+                            }
+                            //row of giant coffins
+                            case 2:
+                            {
+                                TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
+
+                                if (WorldGen.genRand.NextBool(3))
+                                {
+                                    TileGlobal.PlaceObject(X - 3, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
+                                }
+                                if (WorldGen.genRand.NextBool(3))
+                                {
+                                    TileGlobal.PlaceObject(X + 3, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
+                                }
+
+                                break;
+                            }
+                            //row of large burial caskets
+                            case 3:
+                            {
+                                List<int> TombDecorations = new() { ModContent.TileType<BurialCasket1>(), ModContent.TileType<BurialCasket2>() };
+
+                                TileGlobal.PlaceObject(X - 2, Y - 1, WorldGen.genRand.Next(TombDecorations), true, WorldGen.genRand.Next(2));
+                                TileGlobal.PlaceObject(X + 2, Y - 1, WorldGen.genRand.Next(TombDecorations), true, WorldGen.genRand.Next(2));
+
+                                break;
+                            }
+                        }
+                    }
+
                     if (WorldGen.genRand.NextBool() && CanPlaceFurniture(X, Y, 10))
                     {
-                        switch (WorldGen.genRand.Next(7))
+                        switch (WorldGen.genRand.Next(8))
                         {
                             //two tables with chairs and sometimes candles/candelabras on the tables
                             case 0:
@@ -2246,6 +2310,25 @@ namespace Spooky.Content.Generation
                                 }
                                 break;
                             }
+                            //row of flower pots
+                            case 7:
+                            {
+                                List<int> PottedPlants = new() { ModContent.TileType<PottedPlant1>(), ModContent.TileType<PottedPlant2>(), 
+                                ModContent.TileType<PottedPlant3>(), ModContent.TileType<PottedPlant4>() };
+
+                                TileGlobal.PlaceObject(X, Y - 1, WorldGen.genRand.Next(PottedPlants));
+
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X - 3, Y - 1, WorldGen.genRand.Next(PottedPlants));
+                                }
+                                if (WorldGen.genRand.NextBool())
+                                {
+                                    TileGlobal.PlaceObject(X + 3, Y - 1, WorldGen.genRand.Next(PottedPlants));
+                                }
+
+                                break;
+                            }
                         }
                     }
 
@@ -2282,96 +2365,6 @@ namespace Spooky.Content.Generation
                     if (WorldGen.genRand.NextBool(45) && CanPlaceChest(X, Y))
                     {
                         WorldGen.PlaceChest(X, Y - 1, (ushort)ModContent.TileType<LowerCatacombChest>(), style: 1);
-                    }
-
-                    //place rows of caskets, tombs, and decorative flower pots
-                    if (WorldGen.genRand.NextBool() && CanPlaceFurniture(X, Y, 9))
-                    {
-                        switch (WorldGen.genRand.Next(5))
-                        {
-                            //row of caskets
-                            case 0:
-                            {
-                                List<int> TombDecorations = new() { ModContent.TileType<Casket1>(), ModContent.TileType<Casket2>(), ModContent.TileType<Casket3>(), ModContent.TileType<Casket4>() };
-                                TileGlobal.PlaceObject(X, Y - 1, WorldGen.genRand.Next(TombDecorations));
-
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X - 3, Y - 1, WorldGen.genRand.Next(TombDecorations));
-                                }
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X + 3, Y - 1, WorldGen.genRand.Next(TombDecorations));
-                                }
-
-                                break;
-                            }
-
-                            //row of tombstones
-                            case 1:
-                            {
-                                TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
-
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X - 3, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
-                                }
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X + 3, Y - 1, ModContent.TileType<Tombstone>(), true, WorldGen.genRand.Next(0, 3));
-                                }
-
-                                break;
-                            }
-
-                            //row of giant coffins
-                            case 2:
-                            {
-                                TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
-
-                                if (WorldGen.genRand.NextBool(3))
-                                {
-                                    TileGlobal.PlaceObject(X - 3, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
-                                }
-                                if (WorldGen.genRand.NextBool(3))
-                                {
-                                    TileGlobal.PlaceObject(X + 3, Y - 1, ModContent.TileType<GiantCoffinUnsafe>(), true, WorldGen.genRand.Next(0, 2));
-                                }
-
-                                break;
-                            }
-
-                            //row of large burial caskets
-                            case 3:
-                            {
-                                List<int> TombDecorations = new() { ModContent.TileType<BurialCasket1>(), ModContent.TileType<BurialCasket2>() };
-
-                                TileGlobal.PlaceObject(X - 2, Y - 1, WorldGen.genRand.Next(TombDecorations), true, WorldGen.genRand.Next(2));
-                                TileGlobal.PlaceObject(X + 2, Y - 1, WorldGen.genRand.Next(TombDecorations), true, WorldGen.genRand.Next(2));
-
-                                break;
-                            }
-
-                            //row of flower pots
-                            case 4:
-                            {
-                                List<int> PottedPlants = new() { ModContent.TileType<PottedPlant1>(), ModContent.TileType<PottedPlant2>(), 
-                                ModContent.TileType<PottedPlant3>(), ModContent.TileType<PottedPlant4>() };
-
-                                TileGlobal.PlaceObject(X, Y - 1, WorldGen.genRand.Next(PottedPlants));
-
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X - 3, Y - 1, WorldGen.genRand.Next(PottedPlants));
-                                }
-                                if (WorldGen.genRand.NextBool())
-                                {
-                                    TileGlobal.PlaceObject(X + 3, Y - 1, WorldGen.genRand.Next(PottedPlants));
-                                }
-
-                                break;
-                            }
-                        }
                     }
  
                     //catacomb vines and weeds
@@ -2518,8 +2511,8 @@ namespace Spooky.Content.Generation
                         TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<CyanShroom>(), true, WorldGen.genRand.Next(2));
                     }
 
-                    //place rows of caskets, tombs, and decorative flower pots
-                    if (WorldGen.genRand.NextBool() && CanPlaceFurniture(X, Y, 9))
+                    //place rows of caskets and tombs
+                    if (WorldGen.genRand.NextBool(3) && CanPlaceFurniture(X, Y, 9))
                     {
                         switch (WorldGen.genRand.Next(4))
                         {
@@ -2540,7 +2533,6 @@ namespace Spooky.Content.Generation
 
                                 break;
                             }
-
                             //row of obelisks
                             case 1:
                             {
@@ -2557,7 +2549,6 @@ namespace Spooky.Content.Generation
 
                                 break;
                             }
-
                             //row of large burial caskets
                             case 2:
                             {
@@ -2568,7 +2559,6 @@ namespace Spooky.Content.Generation
 
                                 break;
                             }
-
                             //row of flower pots
                             case 3:
                             {
@@ -2632,7 +2622,7 @@ namespace Spooky.Content.Generation
                     }
 
                     //cadaver cages
-                    if (WorldGen.genRand.NextBool(25) && tile.TileType == ModContent.TileType<CatacombBrick3>() && !tileBelow.HasTile)
+                    if (WorldGen.genRand.NextBool(12) && tile.TileType == ModContent.TileType<CatacombBrick3>() && !tileBelow.HasTile)
                     {
                         TileGlobal.PlaceObject(X, Y + 1, ModContent.TileType<CadaverCages>(), true, WorldGen.genRand.Next(4));
                     }
@@ -2686,6 +2676,13 @@ namespace Spooky.Content.Generation
                         if (WorldGen.genRand.NextBool(4))
 					    {
                             TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<LowerCatacombPots>(), true, Main.rand.Next(0, 3));
+                        }
+                    }
+                    if (tile.WallType == ModContent.WallType<CatacombBrickWall3>())
+                    {
+                        if (WorldGen.genRand.NextBool(4))
+					    {
+                            TileGlobal.PlaceObject(X, Y - 1, ModContent.TileType<DeepCatacombPots>(), true, Main.rand.Next(0, 3));
                         }
                     }
                 }
@@ -2933,10 +2930,13 @@ namespace Spooky.Content.Generation
 				{
                     if (!CheckWood)
                     {
-                        //check specifically for both catacomb flooring blocks
+                        //check for valid floor
                         if ((Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombBrick1>() || Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombBrick2>() || 
                         Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombFlooring>() || Main.tile[x, PositionY].TileType == ModContent.TileType<GildedBrick>() ||
-                        Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombBrick3>() || Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombSlab>()) && 
+                        Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombBrick3>() || Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombSlab>() ||
+                        Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombBrickPlatform1>() ||
+                        Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombBrickPlatform2>() ||
+                        Main.tile[x, PositionY].TileType == ModContent.TileType<CatacombBrickPlatform3>()) && 
                         !Main.tile[x, PositionY - 1].HasTile)
                         {
                             continue;

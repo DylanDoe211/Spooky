@@ -49,6 +49,7 @@ namespace Spooky.Core
             AddMusic("Content/Sounds/Music/CatacombLower", Language.GetTextValue("Mods.Spooky.MusicDisplay.LowerCatacombs"), "BananaLizard");
             AddMusic("Content/Sounds/Music/PandoraBox", Language.GetTextValue("Mods.Spooky.MusicDisplay.PandoraBox"), "BananaLizard");
             AddMusic("Content/Sounds/Music/BigBone", Language.GetTextValue("Mods.Spooky.MusicDisplay.BigBone"), "BananaLizard");
+            AddMusic("Content/Sounds/Music/CatacombDeeper", Language.GetTextValue("Mods.Spooky.MusicDisplay.DeepCatacombs"), "BananaLizard");
 
             //eye valley
             AddMusic("Content/Sounds/Music/SpookyHell", Language.GetTextValue("Mods.Spooky.MusicDisplay.EyeValley"), "BananaLizard");

@@ -106,6 +106,8 @@ SpiritPotstiary: {
 	SpiderCavePotDescription: Used to prepare meals by people long ago.
 	SpookyBiomePotName: Spooky Pot
 	SpookyBiomePotDescription: Pots that resemble halloween candy baskets.
+	CatacombPotDeepName: Cadaver Pot
+	CatacombPotDeepDescription: Pots made out of those gross cadaver skeletoids.
 }
 
 //blooms

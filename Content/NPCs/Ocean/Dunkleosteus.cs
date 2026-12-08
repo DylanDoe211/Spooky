@@ -66,7 +66,7 @@ namespace Spooky.Content.NPCs.Ocean
 			NPCID.Sets.TrailCacheLength[NPC.type] = 10;
 			NPCID.Sets.TrailingMode[NPC.type] = 3;
 			NPCID.Sets.CantTakeLunchMoney[Type] = true;
-			NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
+            NPCID.Sets.ImmuneToRegularBuffs[Type] = true;
 			NPCGlobal.IsSpookyModMiniboss[Type] = true;
 
 			NPCID.Sets.NPCBestiaryDrawOffset[NPC.type] = new NPCID.Sets.NPCBestiaryDrawModifiers()

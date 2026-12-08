@@ -25,12 +25,10 @@ namespace Spooky.Content.Projectiles.Shipyard
             Projectile.width = 12;
             Projectile.height = 12;
             Projectile.DamageType = DamageClass.Ranged;
-			Projectile.localNPCHitCooldown = 30;
-			Projectile.usesLocalNPCImmunity = true;
             Projectile.friendly = true;
             Projectile.tileCollide = true;
             Projectile.timeLeft = 16;
-			Projectile.penetrate = 2;
+			Projectile.penetrate = 1;
         }
 
         public override bool PreDraw(ref Color lightColor)

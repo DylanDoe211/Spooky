@@ -203,6 +203,10 @@ namespace Spooky
 			spiritReforged.Call("ManualAddRecord", ModContent.TileType<SpookyBiomePots>(), new int[] { 0, 1, 2 }, "SpookyBiomePot", (byte)1, () => false, 
 			(Action<int, Point16, ILoot>)SpookyBiomePots.LootTable, Language.GetText("Mods.Spooky.Tiles.SpiritPotstiary.SpookyBiomePotDescription"), 
 			Language.GetText("Mods.Spooky.Tiles.SpiritPotstiary.SpookyBiomePotName"));
+			//mausoleum
+			spiritReforged.Call("ManualAddRecord", ModContent.TileType<DeepCatacombPots>(), new int[] { 0, 1, 2 }, "MausoleumPot", (byte)1, () => false, 
+			(Action<int, Point16, ILoot>)DeepCatacombPots.LootTable, Language.GetText("Mods.Spooky.Tiles.SpiritPotstiary.CatacombPotDeepDescription"), 
+			Language.GetText("Mods.Spooky.Tiles.SpiritPotstiary.CatacombPotDeepName"));
 		}
 
 		public override void Load()
