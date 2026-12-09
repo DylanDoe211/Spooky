@@ -1200,20 +1200,103 @@ namespace Spooky.Content.Generation
             }
 
 
+            //EXTRA STUFF
+
+            //spread grass/dirt in each catacomb layer
+            float grassNoiseScaleX1 = 40;
+			float grassNoiseScaleY1 = 40;
+            float grassNoiseThreshold1 = 0.15f;
+
+            float grassNoiseScaleX2 = 75;
+			float grassNoiseScaleY2 = 50;
+            float grassNoiseThreshold2 = 0.1f;
+            
             float dirtNoiseScaleX = 65;
 			float dirtNoiseScaleY = 30;
-
             float dirtNoiseThreshold = 0.1f;
 
+            //layer 1 grass walls
+            for (int X = XMiddle - layer1Width - 40; X <= XMiddle + layer1Width + 40; X++)
+            {
+				for (int Y = (int)Main.worldSurface - 32; Y <= DaffodilArenaY - 30; Y++)
+                {
+                    Tile tile = Main.tile[X, Y];
+                    float noiseVal = SimplexNoise.FractalNoise(Seed, X / grassNoiseScaleX1, Y / grassNoiseScaleY1);
+
+                    if (!tile.IsActuated && (tile.TileType == ModContent.TileType<CatacombBrick1>() || tile.TileType == ModContent.TileType<CatacombFlooring>() || tile.TileType == ModContent.TileType<SpookyWood>()))
+					{
+                        bool PlaceGrass = false;
+                        for (int i = X - 1; i <= X + 1; i++)
+                        {
+                            for (int j = Y - 1; j <= Y + 1; j++)
+                            {
+                                if (!WorldGen.SolidTile(i, j))
+                                {
+                                    PlaceGrass = true;
+                                }
+                            }
+                        }
+						if (PlaceGrass && noiseVal * noiseVal > grassNoiseThreshold1)
+						{
+							tile.TileType = (ushort)ModContent.TileType<CatacombBrick1Grass>();
+						}
+					}
+                    if (tile.WallType == ModContent.WallType<CatacombBrickWall1>())
+					{
+						if (noiseVal * noiseVal > grassNoiseThreshold1)
+						{
+                            tile.WallType = (ushort)ModContent.WallType<CatacombGrassWall1>();
+						}
+					}
+                }
+            }
+
+            //layer 2 grass walls
+            for (int X = XMiddle - layer2Width - 60; X <= XMiddle + layer2Width + 60; X++)
+            {
+				for (int Y = layer2Start - 45; Y <= (int)Main.worldSurface + layer1Depth + layer2Depth + 2; Y++)
+                {
+                    Tile tile = Main.tile[X, Y];
+                    float noiseVal = SimplexNoise.FractalNoise(Seed, X / grassNoiseScaleX2, Y / grassNoiseScaleY2);
+
+                    if (!tile.IsActuated && (tile.TileType == ModContent.TileType<CatacombBrick2>() || tile.TileType == ModContent.TileType<GildedBrick>() || tile.TileType == ModContent.TileType<SpookyWood>()))
+					{
+                        bool PlaceGrass = false;
+                        for (int i = X - 1; i <= X + 1; i++)
+                        {
+                            for (int j = Y - 1; j <= Y + 1; j++)
+                            {
+                                if (!WorldGen.SolidTile(i, j))
+                                {
+                                    PlaceGrass = true;
+                                }
+                            }
+                        }
+						if (PlaceGrass && noiseVal * noiseVal > grassNoiseThreshold2)
+						{
+							tile.TileType = (ushort)ModContent.TileType<CatacombBrick2Grass>();
+						}
+					}
+                    if (tile.WallType == ModContent.WallType<CatacombBrickWall2>())
+					{
+						if (noiseVal * noiseVal > grassNoiseThreshold2)
+						{
+                            tile.WallType = (ushort)ModContent.WallType<CatacombGrassWall2>();
+						}
+					}
+                }
+            }
+            
+            //layer 3 dirt walls
             for (int X = XMiddle - layer3Width - 65; X <= XMiddle + layer3Width + 65; X++)
             {
 				for (int Y = layer3Start - 50; Y <= layer3Start + layer3Depth + 45; Y++)
                 {
                     Tile tile = Main.tile[X, Y];
+                    float noiseVal = SimplexNoise.FractalNoise(Seed, X / dirtNoiseScaleX, Y / dirtNoiseScaleY);
 
                     if (!tile.IsActuated && (tile.TileType == ModContent.TileType<CatacombBrick3>() || tile.TileType == ModContent.TileType<CatacombSlab>() || tile.TileType == ModContent.TileType<SpookyWood>()))
 					{
-						float noiseVal = SimplexNoise.FractalNoise(Seed, X / dirtNoiseScaleX, Y / dirtNoiseScaleY);
 						if (noiseVal * noiseVal > dirtNoiseThreshold)
 						{
 							tile.TileType = (ushort)ModContent.TileType<FungusDirt>();
@@ -1221,7 +1304,6 @@ namespace Spooky.Content.Generation
 					}
                     if (tile.WallType == ModContent.WallType<CatacombBrickWall3>())
 					{
-						float noiseVal = SimplexNoise.FractalNoise(Seed, X / dirtNoiseScaleX, Y / dirtNoiseScaleY);
 						if (noiseVal * noiseVal > dirtNoiseThreshold)
 						{
                             tile.WallType = (ushort)ModContent.WallType<FungusDirtWall>();
@@ -1229,9 +1311,6 @@ namespace Spooky.Content.Generation
 					}
                 }   
             }
-
-
-			//EXTRA STUFF
 
             //place the entrance to the catacombs from the bottom of the cemetery crypt building
             int EntrancePosX = XMiddle - 1;
@@ -1737,23 +1816,6 @@ namespace Spooky.Content.Generation
                 }
             }
 
-            //grass walls
-            for (int X = XMiddle - layer1Width - 40; X <= XMiddle + layer1Width + 40; X++)
-            {
-				for (int Y = (int)Main.worldSurface - 32; Y <= DaffodilArenaY - 30; Y++)
-                {
-					Tile tile = Main.tile[X, Y];
-
-                    if (WorldGen.genRand.NextBool(350) && !tile.HasTile)
-                    {
-                        int[] ValidTiles = { ModContent.TileType<CatacombBrick1>(), ModContent.TileType<CatacombFlooring>() };
-
-                        SpookyWorldMethods.PlaceOval(X, Y, ModContent.TileType<CatacombBrick1Grass>(), ModContent.WallType<CatacombGrassWall1>(),
-                        WorldGen.genRand.Next(5, 9), WorldGen.genRand.Next(5, 9), 1f, true, false, true, ValidTiles, false, false);
-                    }
-                }
-            }
-
             //layer 1 ambient tiles and furniture
             for (int X = XMiddle - layer1Width - 40; X <= XMiddle + layer1Width + 40; X++)
             {
@@ -2066,25 +2128,6 @@ namespace Spooky.Content.Generation
 							WorldGen.PlaceChest(X, Y - 1, 21, false, 5);
 						}
 					}
-                }
-            }
-
-            //grass walls
-            for (int X = XMiddle - layer2Width - 60; X <= XMiddle + layer2Width + 60; X++)
-            {
-				for (int Y = layer2Start - 45; Y <= (int)Main.worldSurface + layer1Depth + layer2Depth + 2; Y++)
-                {
-                    Tile tile = Main.tile[X, Y];
-					Tile tileAbove = Main.tile[X, Y - 1];
-					Tile tileBelow = Main.tile[X, Y + 1];
-                    
-                    if (WorldGen.genRand.NextBool(250) && !tile.HasTile)
-                    {
-                        int[] ValidTiles = { ModContent.TileType<CatacombBrick2>(), ModContent.TileType<GildedBrick>() };
-
-                        SpookyWorldMethods.PlaceOval(X, Y, ModContent.TileType<CatacombBrick2Grass>(), ModContent.WallType<CatacombGrassWall2>(),
-                        WorldGen.genRand.Next(7, 13), WorldGen.genRand.Next(7, 13), 1f, true, false, true, ValidTiles, false, false);
-                    }
                 }
             }
 
