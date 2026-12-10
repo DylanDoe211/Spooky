@@ -11,6 +11,7 @@ using ReLogic.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
+using System.Collections.Generic;
 
 using Spooky.Core;
 using Spooky.Content.Items.Blooms;
@@ -27,6 +28,7 @@ namespace Spooky.Content.Tiles.Blooms
 
 		public override void SetStaticDefaults()
 		{
+			TileGlobal.BloomPlantTile[Type] = true;
 			Main.tileSolid[Type] = false;
 			Main.tileFrameImportant[Type] = true;
 			Main.tileNoAttach[Type] = true;
@@ -41,7 +43,6 @@ namespace Spooky.Content.Tiles.Blooms
 			TileObjectData.addTile(Type);
 			LocalizedText name = CreateMapEntryName();
 			AddMapEntry(new Color(229, 59, 161), name);
-			RegisterItemDrop(ModContent.ItemType<DragonfruitSeed>());
 			DustType = DustID.Grass;
 			HitSound = SoundID.Grass;
 		}
@@ -94,28 +95,21 @@ namespace Spooky.Content.Tiles.Blooms
 			}
 		}
 
-		public override void KillMultiTile(int i, int j, int frameX, int frameY)
+		public override IEnumerable<Item> GetItemDrops(int i, int j)
 		{
 			Tile tile = Framing.GetTileSafely(i, j);
 
-			if (frameX == 216 && Main.netMode != NetmodeID.MultiplayerClient)
-			{
-				bool ShouldDropExtra = Main.LocalPlayer.GetModPlayer<BloomBuffsPlayer>().FallWaterGourd && Main.rand.NextBool(4);
-				if (ShouldDropExtra)
-				{
-					int Seed = Item.NewItem(new EntitySource_TileBreak(i, j), new Vector2(i + 1, j) * 16, ModContent.ItemType<DragonfruitSeed>());
-					if (Main.netMode == NetmodeID.Server && Seed > 0)
-					{
-						NetMessage.SendData(MessageID.SyncItem, -1, -1, null, Seed, 1f);
-					}
-				}
+			int frameX = tile.TileFrameX / 54;
+			int frameY = tile.TileFrameY / 54;
 
-				int Bloom = Item.NewItem(new EntitySource_TileBreak(i, j), new Vector2(i + 1, j) * 16, ModContent.ItemType<Dragonfruit>(), ShouldDropExtra ? 2 : 1);
-				if (Main.netMode == NetmodeID.Server && Bloom > 0)
-				{
-					NetMessage.SendData(MessageID.SyncItem, -1, -1, null, Bloom, 1f);
-				}
+			bool ShouldDropExtra = Main.LocalPlayer.GetModPlayer<BloomBuffsPlayer>().FallWaterGourd && Main.rand.NextBool(4);
+
+			if (frameX >= 4)
+			{
+				if (frameY == 0) yield return new Item(ModContent.ItemType<Dragonfruit>(), ShouldDropExtra ? 2 : 1);
 			}
+				
+			yield return new Item(ModContent.ItemType<DragonfruitSeed>(), ShouldDropExtra ? 2 : 1);
 		}
 
 		public override void RandomUpdate(int i, int j)
@@ -154,7 +148,7 @@ namespace Spooky.Content.Tiles.Blooms
 		{
 			Tile tile = Framing.GetTileSafely(i, j);
 
-			if (TileGlobal.Blooms.Contains(tile.TileType))
+			if (TileGlobal.BloomPlantTile[tile.TileType] && tile.TileType != ModContent.TileType<EvilHornPlant>() && tile.TileType != ModContent.TileType<DragonfruitBloomPlant>())
 			{
 				int left = i - tile.TileFrameX / 18 % 3;
 				int top = j - tile.TileFrameY / 18 % 3;
@@ -172,13 +166,10 @@ namespace Spooky.Content.Tiles.Blooms
 							SoundEngine.PlaySound(SparkleSound, new Vector2(x * 16, y * 16));
 
 							//spawn particles
-							for (int numParticles = 0; numParticles <= 20; numParticles++)
+							ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.PrincessWeapon, new ParticleOrchestraSettings
 							{
-								ParticleOrchestrator.RequestParticleSpawn(clientOnly: false, ParticleOrchestraType.PrincessWeapon, new ParticleOrchestraSettings
-								{
-									PositionInWorld = new Vector2(x * 16, y * 16) + new Vector2(Main.rand.Next(-16, 17), Main.rand.Next(-25, 26))
-								});
-							}
+								PositionInWorld = new Vector2(x * 16, y * 16) + new Vector2(Main.rand.Next(-16, 17), Main.rand.Next(-25, 26))
+							});
 						}
 					}
 				}

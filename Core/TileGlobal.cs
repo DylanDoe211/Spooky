@@ -27,21 +27,7 @@ namespace Spooky.Core
 {
     public class TileGlobal : GlobalTile
     {
-		public static List<ushort> Blooms = new()
-		{
-			(ushort)ModContent.TileType<CemeteryBloomPlant>(),
-			(ushort)ModContent.TileType<DandelionBloomPlant>(),
-			(ushort)ModContent.TileType<DragonfruitBloomPlant>(),
-            (ushort)ModContent.TileType<FallBloomPlant>(),
-            (ushort)ModContent.TileType<FossilBloomPlant>(),
-            (ushort)ModContent.TileType<FungusBloomPlant>(),
-            (ushort)ModContent.TileType<SeaBloomPlant>(),
-            (ushort)ModContent.TileType<SpringBloomPlant>(),
-            (ushort)ModContent.TileType<SummerBloomPlant>(),
-            (ushort)ModContent.TileType<VegetableBloomPlant>(),
-            (ushort)ModContent.TileType<WinterBloomPlant>(),
-			(ushort)ModContent.TileType<TomatoBloomPlant>()
-		};
+		public static bool[] BloomPlantTile = ItemID.Sets.Factory.CreateBoolSet();
 
 		public static Vector2 TileOffset => Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
 		
@@ -72,7 +58,7 @@ namespace Spooky.Core
 
 		public override void KillTile(int i, int j, int type, ref bool fail, ref bool effectOnly, ref bool noItem)
 		{
-			if (Blooms.Contains(Main.tile[i, j].TileType) && Main.tile[i, j].TileFrameX >= 216)
+			if (TileGlobal.BloomPlantTile[type] && Main.tile[i, j].TileFrameX >= 216)
 			{
 				if (Main.netMode != NetmodeID.Server)
 				{

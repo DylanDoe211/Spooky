@@ -938,14 +938,9 @@ namespace Spooky.Content.Generation
                                     }
 
                                     //lanterns
-                                    if (WorldGen.genRand.NextBool(25))
+                                    if (WorldGen.genRand.NextBool(30))
                                     {
                                         TileGlobal.PlaceObject(furnitureX, furnitureY + 1, ModContent.TileType<OldWoodLantern>());
-                                    }
-                                    //chandeliers
-                                    if (WorldGen.genRand.NextBool(40))
-                                    {
-                                        TileGlobal.PlaceObject(furnitureX, furnitureY + 1, ModContent.TileType<OldWoodChandelier>());
                                     }
                                 }
                             }

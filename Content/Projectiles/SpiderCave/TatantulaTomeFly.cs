@@ -17,9 +17,9 @@ namespace Spooky.Content.Projectiles.SpiderCave
 			Projectile.width = 30;
 			Projectile.height = 18;
             Projectile.DamageType = DamageClass.Magic;
-            Projectile.localNPCHitCooldown = 30;
+            Projectile.localNPCHitCooldown = 60;
             Projectile.usesLocalNPCImmunity = true;
-			Projectile.friendly = true; 
+			Projectile.friendly = true;
 			Projectile.tileCollide = false;
             Projectile.netImportant = true;
 			Projectile.timeLeft = 180;

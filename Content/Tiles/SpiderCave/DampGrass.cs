@@ -31,26 +31,6 @@ namespace Spooky.Content.Tiles.SpiderCave
 			MineResist = 0.1f;
 		}
 
-        public override bool CanExplode(int i, int j)
-		{
-			WorldGen.KillTile(i, j, false, false, true); //Makes the tile completely go away instead of reverting to dirt
-			return true;
-		}
-
-        public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-		{
-			if (!fail && !WorldGen.gen)
-			{
-				fail = true;
-				Framing.GetTileSafely(i, j).TileType = (ushort)ModContent.TileType<DampSoil>();
-			}
-		}
-
-        public override bool CanReplace(int i, int j, int tileTypeBeingPlaced)
-		{
-			return tileTypeBeingPlaced != ModContent.TileType<DampSoil>();
-		}
-
 		public override void RandomUpdate(int i, int j)
         {
             Tile Tile = Framing.GetTileSafely(i, j);

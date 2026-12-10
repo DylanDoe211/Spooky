@@ -8,6 +8,7 @@ using Terraria.Enums;
 using ReLogic.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 
 using Spooky.Core;
 using Spooky.Content.Items.Blooms;
@@ -22,6 +23,7 @@ namespace Spooky.Content.Tiles.Blooms
 
 		public override void SetStaticDefaults()
 		{
+			TileGlobal.BloomPlantTile[Type] = true;
 			Main.tileSolid[Type] = false;
 			Main.tileFrameImportant[Type] = true;
 			Main.tileNoAttach[Type] = true;
@@ -36,7 +38,6 @@ namespace Spooky.Content.Tiles.Blooms
 			TileObjectData.addTile(Type);
 			LocalizedText name = CreateMapEntryName();
 			AddMapEntry(new Color(195, 105, 80), name);
-			RegisterItemDrop(ModContent.ItemType<SeaSeed>());
 			DustType = DustID.Blood;
 			HitSound = SoundID.NPCHit20;
 		}
@@ -97,32 +98,24 @@ namespace Spooky.Content.Tiles.Blooms
 			}
 		}
 
-		public override void KillMultiTile(int i, int j, int frameX, int frameY)
+		public override IEnumerable<Item> GetItemDrops(int i, int j)
 		{
 			Tile tile = Framing.GetTileSafely(i, j);
 
-			if (frameX == 216 && Main.netMode != NetmodeID.MultiplayerClient)
-			{
-				bool ShouldDropExtra = Main.LocalPlayer.GetModPlayer<BloomBuffsPlayer>().FallWaterGourd && Main.rand.NextBool(4);
-				if (ShouldDropExtra)
-				{
-					int Seed = Item.NewItem(new EntitySource_TileBreak(i, j), new Vector2(i + 1, j) * 16, ModContent.ItemType<SeaSeed>());
-					if (Main.netMode == NetmodeID.Server && Seed > 0)
-					{
-						NetMessage.SendData(MessageID.SyncItem, -1, -1, null, Seed, 1f);
-					}
-				}
+			int frameX = tile.TileFrameX / 54;
+			int frameY = tile.TileFrameY / 54;
 
-				int Bloom = 0;
-				if (frameY == 0) Bloom = Item.NewItem(new EntitySource_TileBreak(i, j), new Vector2(i + 1, j) * 16, ModContent.ItemType<SeaBarnacle>(), ShouldDropExtra ? 2 : 1);
-				if (frameY == 54) Bloom = Item.NewItem(new EntitySource_TileBreak(i, j), new Vector2(i + 1, j) * 16, ModContent.ItemType<SeaCucumber>(), ShouldDropExtra ? 2 : 1);
-				if (frameY == 108) Bloom = Item.NewItem(new EntitySource_TileBreak(i, j), new Vector2(i + 1, j) * 16, ModContent.ItemType<SeaSponge>(), ShouldDropExtra ? 2 : 1);
-				if (frameY == 162) Bloom = Item.NewItem(new EntitySource_TileBreak(i, j), new Vector2(i + 1, j) * 16, ModContent.ItemType<SeaUrchin>(), ShouldDropExtra ? 2 : 1);
-				if (Main.netMode == NetmodeID.Server && Bloom > 0)
-				{
-					NetMessage.SendData(MessageID.SyncItem, -1, -1, null, Bloom, 1f);
-				}
+			bool ShouldDropExtra = Main.LocalPlayer.GetModPlayer<BloomBuffsPlayer>().FallWaterGourd && Main.rand.NextBool(4);
+
+			if (frameX >= 4)
+			{
+				if (frameY == 0) yield return new Item(ModContent.ItemType<SeaBarnacle>(), ShouldDropExtra ? 2 : 1);
+				if (frameY == 1) yield return new Item(ModContent.ItemType<SeaCucumber>(), ShouldDropExtra ? 2 : 1);
+				if (frameY == 2) yield return new Item(ModContent.ItemType<SeaSponge>(), ShouldDropExtra ? 2 : 1);
+				if (frameY == 3) yield return new Item(ModContent.ItemType<SeaUrchin>(), ShouldDropExtra ? 2 : 1);
 			}
+				
+			yield return new Item(ModContent.ItemType<SeaSeed>(), ShouldDropExtra ? 2 : 1);
 		}
 
 		public override void RandomUpdate(int i, int j)

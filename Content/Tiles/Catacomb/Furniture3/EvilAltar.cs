@@ -12,7 +12,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 
 using Spooky.Core;
-using Spooky.Content.Items.Catacomb.Misc;
+using Spooky.Content.Tiles.Blooms;
 
 namespace Spooky.Content.Tiles.Catacomb.Furniture3
 {
@@ -27,7 +27,7 @@ namespace Spooky.Content.Tiles.Catacomb.Furniture3
 
 		public override void Load() 
         {
-			HornTexture = ModContent.Request<Texture2D>("Spooky/Content/Items/Catacomb/Misc/EvilHorn");
+			HornTexture = ModContent.Request<Texture2D>("Spooky/Content/Tiles/Blooms/EvilHorn");
 		}
 
 		public override void Unload() 

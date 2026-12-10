@@ -32,7 +32,7 @@ namespace Spooky.Content.Items.Debug
                 for (int j = (int)(player.Center.Y / 16) - 20; j <= (int)(player.Center.Y / 16) + 20; j++)
                 {
                     Tile tile = Main.tile[i, j];
-                    if (tile.TileFrameX < 216 && TileGlobal.Blooms.Contains(tile.TileType))
+                    if (tile.TileFrameX < 216 && TileGlobal.BloomPlantTile[tile.TileType])
                     {
                         int left = i - tile.TileFrameX / 18 % 3;
                         int top = j - tile.TileFrameY / 18 % 3;

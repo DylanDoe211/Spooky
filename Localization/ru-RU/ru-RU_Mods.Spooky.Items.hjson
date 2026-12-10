@@ -731,11 +731,6 @@ CatacombKey3: {
 	Tooltip: Отпирает оранжевый барьер катакомб
 }
 
-EvilHorn: {
-	// DisplayName: His Horn
-	// Tooltip: A twisted and contorted horn, it does not belong in this world
-}
-
 PlantChunk: {
 	DisplayName: Кусок растения
 	Tooltip: Кусок живой растительной материи
@@ -4570,6 +4565,15 @@ DragonfruitSeed: {
 		Для посадки требуется ровный участок почвы цветения
 		По мере роста превращает другие посаженные поблизости цветения в себя
 		'''
+}
+
+EvilHorn: {
+	// DisplayName: His Horn
+	/* Tooltip:
+		'''
+		A twisted and contorted horn, it does not belong in this world
+		Requires a flat ground of Bloom Soil to be planted on
+		''' */
 }
 
 FallSeed: {

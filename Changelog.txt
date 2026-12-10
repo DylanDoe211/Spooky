@@ -27,6 +27,7 @@ General Changes:
 -Buffed possessed shotgun damage from 42 -> 50
 -Possessed shotgun ghosts now have local immunity frames and can now go through blocks
 -Ghost busster soul projectiles no longer pierce enemies
+-Individual grimoire of the flies projectiles now have a slightly longer I-frame delay before they can hit an enemy again
 -Made the cross accessory sound blast projectile less bright
 -Improved outline visuals for grug the gargoyle when it is attacking
 -Firefly light pet now produces light closer to the player instead of at the pet itself

@@ -731,11 +731,6 @@ CatacombKey3: {
 	Tooltip: Unlocks the orange catacombs barrier
 }
 
-EvilHorn: {
-	DisplayName: His Horn
-	Tooltip: A twisted and contorted horn, it does not belong in this world
-}
-
 PlantChunk: {
 	DisplayName: Plant Chunk
 	Tooltip: A piece of living plant matter
@@ -4555,6 +4550,15 @@ DragonfruitSeed: {
 		Places an invasive plant that grows a strange bloom
 		Requires a flat ground of Bloom Soil to be planted on
 		Will convert other nearby planted blooms into itself as it grows
+		'''
+}
+
+EvilHorn: {
+	DisplayName: His Horn
+	Tooltip:
+		'''
+		A twisted and contorted horn, it does not belong in this world
+		Requires a flat ground of Bloom Soil to be planted on
 		'''
 }
 
