@@ -10,6 +10,7 @@ If you decide to compile the mod from this github in game yourself thats totally
 
 # Disclaimers
 Spooky mod is a passion project made by us, and we ask that you do not use spooky mods source code, assets, or anything else in this project for any AI training/generation purposes.
+
 Spooky mod is made for tmodloader on PC only, any ports of spooky mod for any third party modloader (Whether it be for PC, console, or mobile) is not official, not supported, and is not wanted by our team.
 
 # Developers/Contributors
