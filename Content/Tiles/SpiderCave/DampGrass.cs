@@ -15,18 +15,18 @@ namespace Spooky.Content.Tiles.SpiderCave
 	{
 		public override void SetStaticDefaults()
 		{
-            TileID.Sets.Grass[Type] = true;
-            TileID.Sets.CanBeDugByShovel[Type] = true;
-			TileID.Sets.NeedsGrassFraming[Type] = true;
-            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
-            TileID.Sets.GeneralPlacementTiles[Type] = false;
-			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<DampSoil>();
-			Main.tileMergeDirt[Type] = true;
+            Main.tileMergeDirt[Type] = true;
             Main.tileBlendAll[Type] = true;
 			Main.tileSolid[Type] = true;
 			Main.tileBlockLight[Type] = true;
+            TileID.Sets.CanBeDugByShovel[Type] = true;
+            TileID.Sets.BlockMergesWithMergeAllBlock[Type] = true;
+            TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false;
+			TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
+			TileID.Sets.ChecksForMerge[Type] = true;
+			TileID.Sets.NeedsGrassFraming[Type] = true;
+			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<DampSoil>();
             AddMapEntry(new Color(139, 138, 74));
-            RegisterItemDrop(ModContent.ItemType<DampSoilItem>());
             DustType = ModContent.DustType<DampGrassDust>();
 			MineResist = 0.1f;
 		}

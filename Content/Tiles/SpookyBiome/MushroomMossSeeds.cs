@@ -11,43 +11,15 @@ namespace Spooky.Content.Tiles.SpookyBiome
         public override void SetStaticDefaults()
 		{
 			Item.ResearchUnlockCount = 25;
+			ItemID.Sets.GrassSeeds[Type] = true;
+			ItemID.Sets.GrassSeedDirtTiles[Type] = [ModContent.TileType<SpookyStone>()];
+			ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true;
 		}
 
 		public override void SetDefaults()
 		{
-			Item.useTurn = true;
-			Item.autoReuse = true;
-			Item.consumable = true;
-            Item.width = 16;
-			Item.height = 16;
-			Item.useTime = 15;
-			Item.useAnimation = 15;
-			Item.useStyle = ItemUseStyleID.Swing;
-			Item.maxStack = 9999;
+			Item.DefaultToPlaceableTile(ModContent.TileType<MushroomMoss>());
+			Item.value = Item.buyPrice(copper: 20);
 		}
-
-        public override void UseAnimation(Player player)
-		{
-            if (Main.myPlayer != player.whoAmI)
-			{
-				return;
-			}
-
-            Tile tile = Framing.GetTileSafely(Player.tileTargetX, Player.tileTargetY);
-
-            if (tile.HasTile && tile.TileType == ModContent.TileType<SpookyStone>() && player.IsInTileInteractionRange(Player.tileTargetX, Player.tileTargetY, TileReachCheckSettings.Simple))
-            {
-                Main.tile[Player.tileTargetX, Player.tileTargetY].TileType = (ushort)ModContent.TileType<MushroomMoss>();
-
-                SoundEngine.PlaySound(SoundID.Dig, player.Center);
-
-				player.inventory[player.selectedItem].stack--;
-
-				if (Main.netMode != NetmodeID.SinglePlayer)
-				{
-					NetMessage.SendTileSquare(player.whoAmI, Player.tileTargetX, Player.tileTargetY);
-				}
-            }
-        }
     }
 }
